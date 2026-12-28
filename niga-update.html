@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="공개된 블루스카이 프로필과 글만으로 성향·궁합·모임·관클을 분석합니다. 모든 조회는 접속한 브라우저에서만 실행됩니다.">
+<meta name="theme-color" content="#F5F6F8">
+<title>니가궁금해</title>
+<style>
+  :root {
+    --ground: #F5F6F8;
+    --card: #FFFFFF;
+    --fill: #F0F2F5;
+    --text: #111214;
+    --quiet: #656B76;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --accent: #0077E6;
+    --accent-bg: #E8F3FF;
+    --ok: #15803D;
+    --ok-bg: #E8F8EE;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --danger: #C92A2A;
+    --danger-bg: #FDECEC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --accent: #52A8FF;
+      --accent-bg: rgb(82 168 255 / .16);
+      --ok: #4ADE80;
+      --ok-bg: rgb(74 222 128 / .16);
+      --warn: #FBBF24;
+      --warn-bg: rgb(251 191 36 / .16);
+      --danger: #FF7A7A;
+      --danger-bg: rgb(255 122 122 / .16);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--ground); color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: break-word;
+  }
+  body { max-width: 720px; margin: 0 auto; padding: 14px 14px calc(36px + env(safe-area-inset-bottom)); }
+  .hidden { display: none !important; }
+
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  header svg { width: 32px; height: 32px; flex: 0 0 auto; }
+  header h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin: 2px 0 0; font-size: 12px; color: var(--quiet); }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  @media (min-width: 640px) { .glance { grid-template-columns: repeat(4, 1fr); } }
+  .glance-box { background: var(--fill); border-radius: 12px; padding: 9px 11px; }
+  .glance-box .gk { font-size: 10.5px; color: var(--quiet); margin-bottom: 2px; }
+  .glance-box .gv { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--text); word-break: break-word; }
+  .glance-box.act-on { background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.35); }
+  .glance-box.act-on .gk { color: #047857; }
+  .glance-box.act-on .gv { color: #065f46; }
+  .glance-box.act-mid { background: rgba(245,158,11,0.20); border: 1px solid rgba(245,158,11,0.38); }
+  .glance-box.act-mid .gk { color: #b45309; }
+  .glance-box.act-mid .gv { color: #92400e; }
+  .glance-box.act-low { background: rgba(249,115,22,0.20); border: 1px solid rgba(249,115,22,0.38); }
+  .glance-box.act-low .gk { color: #c2410c; }
+  .glance-box.act-low .gv { color: #9a3412; }
+  .glance-box.act-off { background: rgba(148,163,184,0.22); border: 1px solid rgba(148,163,184,0.35); }
+  .glance-box.act-off .gk { color: #475569; }
+  .glance-box.act-off .gv { color: #334155; }
+  @media (prefers-color-scheme: dark) {
+    .glance-box.act-on { background: rgba(16,185,129,0.24); border-color: rgba(16,185,129,0.42); }
+    .glance-box.act-on .gk, .glance-box.act-on .gv { color: #6ee7b7; }
+    .glance-box.act-mid { background: rgba(245,158,11,0.24); border-color: rgba(245,158,11,0.42); }
+    .glance-box.act-mid .gk, .glance-box.act-mid .gv { color: #fcd34d; }
+    .glance-box.act-low { background: rgba(249,115,22,0.24); border-color: rgba(249,115,22,0.42); }
+    .glance-box.act-low .gk, .glance-box.act-low .gv { color: #fdba74; }
+    .glance-box.act-off { background: rgba(148,163,184,0.22); border-color: rgba(148,163,184,0.38); }
+    .glance-box.act-off .gk, .glance-box.act-off .gv { color: #cbd5e1; }
+  }
+  .p-hero-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .p-badge { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--accent-bg); color: var(--accent); }
+  .p-badge.type { background: var(--key); color: var(--on-key); }
+  .p-badge.soft { background: var(--fill); color: var(--text); }
+  .p-badge.act-on { background: rgba(16,185,129,0.16); color: #047857; }
+  .p-badge.act-mid { background: rgba(245,158,11,0.18); color: #b45309; }
+  .p-badge.act-low { background: rgba(249,115,22,0.18); color: #c2410c; }
+  .p-badge.act-off { background: rgba(148,163,184,0.20); color: #475569; }
+  @media (prefers-color-scheme: dark) {
+    .p-badge.act-on { background: rgba(16,185,129,0.24); color: #6ee7b7; }
+    .p-badge.act-mid { background: rgba(245,158,11,0.24); color: #fcd34d; }
+    .p-badge.act-low { background: rgba(249,115,22,0.24); color: #fdba74; }
+    .p-badge.act-off { background: rgba(148,163,184,0.22); color: #cbd5e1; }
+  }
+  .graph-wrap { width: 100%; overflow: hidden; border-radius: 14px; background: var(--fill); padding: 6px 0; margin-bottom: 10px; }
+  .graph-svg { display: block; width: 100%; height: auto; }
+  .g-node { cursor: pointer; }
+  .tab {
+    appearance: none; border: 0; background: var(--card); color: var(--quiet);
+    font: inherit; font-size: 13px; font-weight: 700; min-height: 42px;
+    border-radius: 12px; cursor: pointer;
+  }
+  .tab.on { background: var(--key); color: var(--on-key); }
+
+  .card { background: var(--card); border-radius: 20px; padding: 15px; margin-bottom: 12px; }
+  .card-title { margin: 0 0 10px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sub { font-size: 12px; color: var(--quiet); font-weight: 500; }
+
+  .row { display: flex; gap: 8px; }
+  .inp, select.inp {
+    appearance: none; border: 0; flex: 1; min-width: 0; background: var(--fill); color: var(--text);
+    font: inherit; font-size: 14.5px; min-height: 44px; border-radius: 12px; padding: 0 12px; outline: none;
+  }
+  .btn {
+    appearance: none; border: 0; background: var(--key); color: var(--on-key);
+    font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px;
+    border-radius: 12px; cursor: pointer; white-space: nowrap;
+  }
+  .btn-soft {
+    appearance: none; border: 0; background: var(--fill); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 600; min-height: 36px; padding: 0 12px;
+    border-radius: 10px; cursor: pointer; white-space: nowrap;
+  }
+  .btn:disabled { opacity: .5; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    appearance: none; border: 0; background: var(--fill); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 11px;
+    border-radius: 999px; cursor: pointer; min-height: 34px; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .chip.on { background: var(--accent); color: #FFF; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); }
+  .tag.ok { background: var(--ok-bg); color: var(--ok); }
+  .tag.warn { background: var(--warn-bg); color: var(--warn); }
+  .tag.danger { background: var(--danger-bg); color: var(--danger); }
+  .tag.neutral { background: var(--fill); color: var(--quiet); }
+
+  .kv-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 520px) { .kv-grid { grid-template-columns: 1fr 1fr; } }
+  .kv { background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+  .kv .k { font-size: 11.5px; color: var(--quiet); margin-bottom: 2px; }
+  .kv .v { font-size: 13.5px; font-weight: 600; }
+
+  .p-head { display: flex; align-items: center; gap: 12px; }
+  .mono-av { width: 48px; height: 48px; border-radius: 999px; flex: 0 0 auto; background: var(--accent-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+  .p-name { margin: 0; font-size: 18px; font-weight: 800; }
+  .p-handle { font-size: 12.5px; color: var(--quiet); }
+  .p-handle a { color: var(--accent); text-decoration: none; }
+  .bio { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--fill); font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+  .stat { background: var(--fill); border-radius: 12px; padding: 8px 4px; text-align: center; }
+  .stat strong { display: block; font-size: 14px; }
+  .stat span { font-size: 11px; color: var(--quiet); }
+
+  .score-big { font-size: 40px; font-weight: 900; color: var(--accent); line-height: 1; }
+  .cmp-ring-wrap { position: relative; width: 176px; height: 176px; margin: 10px auto 8px; }
+  .cmp-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+  .cmp-ring-num { font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+  .cmp-ring-label { font-size: 12px; font-weight: 700; margin-top: 4px; color: var(--quiet); }
+  .bd-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .bd-row { background: var(--fill); border-radius: 12px; padding: 9px 11px; }
+  .bd-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .bd-pts { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+  .bd-pts.pos { color: #059669; }
+  .bd-pts.neg { color: #dc2626; }
+  .bd-pts.zero { color: var(--quiet); }
+  .bd-bar { height: 6px; border-radius: 999px; background: rgba(120,120,128,0.16); margin: 6px 0 4px; overflow: hidden; }
+  .bd-bar > i { display: block; height: 100%; border-radius: 999px; }
+  .bd-note { font-size: 11.5px; color: var(--quiet); line-height: 1.35; }
+  .post-row { padding: 10px 0; border-bottom: 1px solid var(--fill); }
+  .post-row:last-child { border-bottom: 0; }
+  .post-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--quiet); margin-bottom: 4px; gap: 8px; }
+  .post-text { font-size: 13.5px; line-height: 1.45; }
+  .post-link { display: block; color: inherit; text-decoration: none; }
+  .post-link:active { opacity: 0.7; }
+  .post-link:hover { opacity: 0.78; }
+  .err { background: var(--danger-bg); color: var(--danger); border-radius: 14px; padding: 12px; font-size: 13px; margin-bottom: 12px; }
+  .loading { text-align: center; padding: 20px; color: var(--quiet); font-size: 14px; }
+  .ac-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
+  .ac-wrap .inp { width: 100%; padding-right: 36px; }
+  .ac-clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border: 0; border-radius: 999px; padding: 0;
+    background: rgba(120,120,128,0.18); color: var(--quiet);
+    font-size: 16px; line-height: 1; cursor: pointer; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .ac-clear:active { opacity: 0.7; }
+  .ac-list {
+    position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40;
+    background: var(--card); border-radius: 14px; box-shadow: 0 10px 28px rgb(0 0 0 / .16);
+    border: 1px solid var(--fill); max-height: 260px; overflow-y: auto; padding: 4px;
+  }
+  .ac-item {
+    appearance: none; border: 0; width: 100%; text-align: left; background: transparent;
+    color: var(--text); font: inherit; padding: 9px 10px; border-radius: 10px;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .ac-item:hover, .ac-item:active { background: var(--fill); }
+  .ac-name { font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ac-handle { font-size: 11.5px; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 50%; }
+  .disc { line-height: 1.5; }
+  .disc a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 32 32" aria-hidden="true" style="width:32px;height:32px;flex:0 0 auto">
+    <rect width="32" height="32" rx="9" fill="var(--accent-bg)"></rect>
+    <circle cx="14" cy="14" r="6.6" fill="none" stroke="var(--accent)" stroke-width="2.4"></circle>
+    <line x1="19" y1="19" x2="24.4" y2="24.4" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"></line>
+  </svg>
+  <div>
+    <h1>니가궁금해</h1>
+    <p>공개 글로 살짝 엿보는 프로필 노트</p>
+  </div>
+</header>
+
+<div class="tabs">
+  <button type="button" class="tab on" data-tab="profile">분석</button>
+  <button type="button" class="tab" data-tab="compare">궁합</button>
+  <button type="button" class="tab" data-tab="clubs">모임·관클</button>
+</div>
+
+<div id="err" class="err hidden"></div>
+<noscript><div class="err">이 페이지는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
+
+<!-- TAB 1: PROFILE -->
+<section id="tab-profile">
+  <form class="card row" id="form-profile" style="padding:12px">
+    <div class="ac-wrap">
+      <input class="inp" id="actor" type="text" placeholder="닉네임 1~2글자 또는 @아이디" autocomplete="off">
+      <button type="button" class="ac-clear hidden" data-clear="actor" aria-label="지우기">×</button>
+      <div class="ac-list hidden" id="ac-actor"></div>
+    </div>
+    <button class="btn" id="go-profile" type="submit">분석</button>
+  </form>
+  <div id="loading-profile" class="loading hidden">공개 프로필·교류 인맥을 분석하는 중...</div>
+  <div id="res-profile" class="hidden"></div>
+</section>
+
+<!-- TAB 2: COMPARE -->
+<section id="tab-compare" class="hidden">
+  <div class="card">
+    <div class="card-title"><span>내 계정 ↔ 상대 계정 궁합 점수</span></div>
+    <form id="form-compare" style="display:flex;flex-direction:column;gap:8px">
+      <div class="ac-wrap">
+        <input class="inp" id="cmp-me" type="text" placeholder="내 닉네임 또는 아이디 (자동 저장)" autocomplete="off">
+        <button type="button" class="ac-clear hidden" data-clear="cmp-me" aria-label="지우기">×</button>
+        <div class="ac-list hidden" id="ac-cmp-me"></div>
+      </div>
+      <div class="ac-wrap">
+        <input class="inp" id="cmp-target" type="text" placeholder="상대 닉네임 또는 아이디" autocomplete="off">
+        <button type="button" class="ac-clear hidden" data-clear="cmp-target" aria-label="지우기">×</button>
+        <div class="ac-list hidden" id="ac-cmp-target"></div>
+      </div>
+      <button class="btn" type="submit" id="go-compare">궁합 점수 계산</button>
+    </form>
+  </div>
+  <div id="loading-compare" class="loading hidden">두 계정의 성향·공통 지인을 비교하는 중...</div>
+  <div id="res-compare" class="hidden"></div>
+</section>
+
+<!-- TAB 3: CLUBS & MEETINGS -->
+<section id="tab-clubs" class="hidden">
+  <div class="card">
+    <div class="card-title"><span>지역 모임 글 검색 (실시간 블스)</span></div>
+    <div class="row" style="margin-bottom:8px">
+      <select class="inp" id="srch-region" style="max-width:110px">
+        <option value="전체">전체</option>
+        <option value="대구">대구</option>
+        <option value="부산">부산</option>
+        <option value="대전">대전</option>
+        <option value="서울">서울</option>
+        <option value="경기">경기</option>
+        <option value="인천">인천</option>
+        <option value="광주">광주</option>
+        <option value="울산">울산</option>
+        <option value="제주">제주</option>
+      </select>
+      <input class="inp" id="srch-q" type="text" value="모임" placeholder="벙, 방술, 노타, 건오, 초대 등">
+      <button class="btn" type="button" id="go-srch">검색</button>
+    </div>
+    <div class="chips" id="quick-kw">
+      <button type="button" class="chip" data-kw="모임">모임</button>
+      <button type="button" class="chip" data-kw="대벙">대벙</button>
+      <button type="button" class="chip" data-kw="방술">방술</button>
+      <button type="button" class="chip" data-kw="노타">노타</button>
+      <button type="button" class="chip" data-kw="건오">건오</button>
+      <button type="button" class="chip" data-kw="초대남">초대남</button>
+      <button type="button" class="chip" data-kw="마사지">마사지</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>전국 관클 인기도 · 검색</span>
+      <button type="button" class="btn-soft" id="btn-rank-clubs">인기도 조회</button>
+    </div>
+    <div class="chips" id="club-chips" style="margin-bottom:10px"></div>
+    <form class="row" id="form-club">
+      <input class="inp" id="club-name" type="text" placeholder="관클 이름 직접 검색 (예: 루시드, 어썸, 도파민)">
+      <button class="btn" type="submit">보기</button>
+    </form>
+  </div>
+
+  <div id="loading-clubs" class="loading hidden">실시간 공개 글을 불러오는 중...</div>
+  <div id="res-clubs" class="hidden"></div>
+</section>
+
+<div class="card sub disc">
+  공개된 블루스카이 프로필·게시물만 분석합니다. 비공개 DM·실제 방문자 기록·신상은 알 수 없으며, 성향·활동 이력·궁합은 모두 공개 글 기반 추정입니다.<br>
+  모든 조회와 분석은 <strong>접속한 분의 브라우저에서만</strong> 실행되고, 별도의 조회 기록은 저장되지 않습니다. 서버로 보내지지 않으며 다른 사람과 공유되지 않습니다.
+</div>
+
+<script>
+"use strict";
+
+/* ===================== 공통 유틸 ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+function escRe(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function unique(arr) {
+  const seen = new Set(), out = [];
+  for (const x of arr) if (!seen.has(x)) { seen.add(x); out.push(x); }
+  return out;
+}
+function bump(map, key, delta) {
+  map.set(key, (map.get(key) || 0) + (delta == null ? 1 : delta));
+}
+function topSorted(map, n) {
+  return Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+function findAll(re, s) {
+  const out = [];
+  const g = new RegExp(re.source, re.flags.indexOf("g") === -1 ? re.flags + "g" : re.flags);
+  let m;
+  while ((m = g.exec(s)) !== null) {
+    out.push(m.length > 1 ? m[1] : m[0]);
+    if (m.index === g.lastIndex) g.lastIndex++;
+  }
+  return out;
+}
+function round1(x) { return Math.round(x * 10) / 10; }
+function fmt1(x) { return round1(x).toFixed(1); }
+
+/* KST(UTC+9) 기준 시간 계산 */
+const KST_OFFSET_MS = 9 * 3600 * 1000;
+function kstShift(d) { return new Date(d.getTime() + KST_OFFSET_MS); }
+function kstDateTimeParts(d) {
+  const k = kstShift(d);
+  return { hour: k.getUTCHours(), weekday: (k.getUTCDay() + 6) % 7 };
+}
+function kstDateStrToDayNum(ds) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ds || "");
+  if (!m) return null;
+  return Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000);
+}
+function todayKstDayNum() {
+  const k = kstShift(new Date());
+  return Math.floor(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) / 86400000);
+}
+
+/* ===================== 분석 규칙 상수 ===================== */
+const REGION_MAP = [
+  ["053|대구|수성|동성로|달서|경산", "대구"],
+  ["02|서울|강남|홍대|이태원|신촌|건대|잠실", "서울"],
+  ["051|부산|서면|해운대|광안", "부산"],
+  ["031|경기|수원|분당|성남|용인|부천|일산|고양|안양|화성|평택", "경기"],
+  ["032|인천|송도|부평", "인천"],
+  ["042|대전|둔산|유성", "대전"],
+  ["062|광주|상무", "광주"],
+  ["052|울산", "울산"],
+  ["055|창원|김해|마산|경남", "경남"],
+  ["054|구미|포항|경주|경북", "경북"],
+  ["041|천안|아산|충남", "충남"],
+  ["043|청주|충북", "충북"],
+  ["063|전주|익산|군산|전북", "전북"],
+  ["061|여수|순천|목포|전남", "전남"],
+  ["033|춘천|원주|강릉|강원", "강원"],
+  ["064|제주|서귀포", "제주"]
+].map(p => ({ re: new RegExp(p[0]), label: p[1] }));
+
+const SEED_CLUBS = [
+  { name: "사라하우스", region: "서울·건대성수", query: "사라하우스" },
+  { name: "일산X", region: "경기·일산", query: "일산X" },
+  { name: "도파민", region: "대전", query: "도파민 관클" },
+  { name: "압구멍", region: "서울·압구정", query: "압구멍" },
+  { name: "플러스", region: "수도권", query: "플러스 관클" },
+  { name: "그리드", region: "서울", query: "그리드 관클" },
+  { name: "슬레이", region: "서울", query: "슬레이 관클" },
+  { name: "메이비", region: "수도권", query: "메이비 관클" },
+  { name: "아테네", region: "수도권", query: "아테네 관클" },
+  { name: "해프닝", region: "수도권", query: "해프닝 관클" },
+  { name: "구름", region: "수도권", query: "구름 관클" },
+  { name: "즐겨찾기", region: "수도권", query: "즐겨찾기 관클" },
+  { name: "바247", region: "서울", query: "247 관클" },
+  { name: "루시드", region: "대구", query: "루시드 관클" },
+  { name: "킨키파티", region: "수도권", query: "킨키파티" },
+  { name: "어썸", region: "부산", query: "어썸 관클" },
+  { name: "피버", region: "광주", query: "광주 피버" },
+  { name: "이디자", region: "수도권", query: "이디자 관클" },
+  { name: "케이지", region: "서울", query: "케이지 관클" },
+  { name: "아이즈", region: "수도권", query: "아이즈 관클" },
+  { name: "블랙", region: "전국", query: "블랙 관클" },
+  { name: "더프라이빗", region: "수도권", query: "더프라이빗 관클" },
+  { name: "투게더", region: "수도권", query: "투게더 관클" },
+  { name: "라벨", region: "전국", query: "라벨 관클" },
+  { name: "시크릿", region: "전국", query: "시크릿 관클" }
+];
+
+const ROLE_WORDS = ["찐부부", "부부", "부커", "커플", "네토남", "네토녀", "솔남", "솔녀", "초대남", "초대녀", "초대"];
+const TASTE_WORDS = ["펫", "리틀", "대디", "마미", "섭", "돔", "스위치", "멜돔", "펨돔", "멜섭", "펨섭", "네토", "관전", "에세이", "본디지", "스팽"];
+
+const BDSM_GROUPS = {
+  "주도(Dom)": ["돔", "멜돔", "펨돔", "대디", "마미", "마스터", "미스트리스", "오너", "주인", "헌터", "토퍼"],
+  "복종(Sub)": ["섭", "멜섭", "펨섭", "리틀", "펫", "브랫", "프레이", "서브", "슬레이브", "멍"],
+  "유동(Switch)": ["스위치", "스윗", "올라운더"],
+  "플레이/성향": ["스팽", "본디지", "로프", "시바리", "훈육", "노출", "야노", "관전", "네토", "스와핑", "디그레이드", "프레이즈", "센서리", "하드", "소프트", "에세이", "sm", "SM", "BDSM", "bdsm"]
+};
+
+const MEETING_STYLES = ["관클", "대벙", "소벙", "방술", "노타(노래타운)", "건오", "1:1 초대", "1:1 만남", "쓰리썸", "갱뱅", "야노", "초대", "친목", "온라인"];
+const PLAY_PREF_MAP = [
+  ["부커", /부커|부부\s*커플/],
+  ["건오", /건오|건전\s*오프/],
+  ["목적", /목적\s*(성|만남)?/],
+  ["각방", /각방/],
+  ["한방", /한방|합방/],
+  ["관클", /관클|관전\s*클럽|라운지/],
+  ["쓰리썸", /쓰리썸|뜨리썸|3\s*[pP]|삼\s*[pP]/i],
+  ["갱뱅", /갱뱅|다대일|[4-9]\s*[pP]|단체\s*(플|섹|모임)?/i],
+  ["초대", /초대남|초대녀|초대\s*(플|만남|가능|모집|구함|해요)/],
+  ["야노", /야노|야외\s*(섹|노출|플)?|야섹|차섹|카섹/i],
+  ["마사지", /마사지|아로마|스웨디시/],
+  ["1:1 만남", /1\s*[:대]\s*1|일대일|단둘이/i],
+  ["방술", /방술/],
+  ["대벙", /대벙/],
+  ["소벙", /소벙/],
+  ["노타(노래타운)", /노타|노래타운/],
+  ["스와핑", /스와핑|스왑/],
+  ["관전", /관전/],
+  ["친목", /친목/],
+  ["번개/당일", /번개|당일\s*만남/],
+  ["장기 교류", /장기\s*(교류|만남|관계)|지속\s*(교류|만남)/],
+  ["술자리", /술\s*한잔|음주|주량|소주\s*\d+\s*병/],
+  ["인증 필수", /인증\s*필수|신분\s*인증|얼굴\s*인증|인증\s*후/],
+  ["얼공", /얼공(?!\s*[xX×✕❌]|안|불가)/],
+  ["노얼공", /노\s*얼공|얼공\s*[xX×✕❌]|얼굴\s*비공개/],
+  ["안전/피임", /피임|콘돔|검진\s*서|안전\s*필수/],
+  ["SM/BDSM", /(?:^|[^\p{L}\p{N}_])(?:SM|BDSM)(?![\p{L}\p{N}_])|스팽|본디지|시바리|로프/iu],
+  ["코스/란제리", /코스\s*(프레|튬)?|란제리|스타킹|슬립/],
+  ["사진·영상", /사진\s*공유|영상\s*공유|눈바디|착샷/]
+];
+const IMPRESSION_GROUPS = [
+  ["외모 반응", /잘생겼|잘생기|훈남|멋지|멋진|멋있|예쁘|예뻐|예쁜|이쁘|이뻐|이쁜|미인|미남|미녀|귀엽|귀여|존예|존잘|심쿵|홀릭|선남선녀|동안/],
+  ["피지컬·몸매", /몸매|슬림|글래머|근육|피지컬|비율|복근|탄탄|볼륨|라인\s*좋|늘씬|건강미|핏\s*좋|섹시한\s*몸/],
+  ["분위기·성격", /섹시|매너\s*좋|유쾌|다정|재밌|재미있|호감|따뜻|편안|친절|젠틀|센스\s*좋|선하|인성\s*좋/],
+  ["스타일·인상", /어려\s*보|세련|청순|스타일\s*좋|옷\s*잘|느낌\s*좋|분위기\s*좋|포스|고급|매력\s*넘/]
+];
+const OFF_MEET_WORDS = ["대벙", "소벙", "벙주", "벙", "오프", "후기", "만남", "동네부커", "술 한잔", "한잔", "노래방", "노래타운", "노타", "루시드", "도파민", "어썸", "그리드", "관클", "방술", "건오", "형들", "동생네", "같이 놀", "초대남 손", "모임", "합석"];
+const INVITE_WORDS = ["초대남", "초대녀", "솔남", "솔녀", "모집", "손✋", "손 ✋", "구해", "구해요", "같이 노실", "동행"];
+const SOLO_ONLY_WORDS = ["혼자", "사진만", "나홀로", "눈팅", "관전만", "구경만", "랜선", "온라인만", "상상으로만", "구경꾼"];
+const NO_OFF_RE = /초대남\s*[xX×✕❌]|초대\s*[xX×✕❌]|초대\s*안|오프\s*[xX×✕❌]|오프\s*안|모임\s*[xX×✕❌]|만남\s*[xX×✕❌]|상상으로만|직접\s*(만지|만남|만나).{0,12}(없|안|불가|x|X)|둘만의\s*(자극|시간|섹스|섹)|온라인\s*(전용|활동만|만)|사진만\s*올|관전\s*전용|구경꾼/;
+const NEG_OFF_CLAUSE_RE = /(초대남|초대녀|초대|오프|모임|만남|관클|방술|대벙|소벙|노타|노래타운|건오|목적성|목적|각방|한방|합방|마사지|스와핑|쓰리썸|뜨리썸|갱뱅|야노|얼공|3p|4p|5p)\s*([xX×✕❌]|없|싫|거부|불가|안\s*(해|함|합|받|가|만))/g;
+const NO_BDSM_RE = /성향이\s*없|성향\s*없음|성향\s*[xX×✕❌]|무성향/;
+const VISIT_PLAN_RE = /방문\s*예정|갈\s*예정|갑니다|가려고|가려|예약|이번\s*주|내일|모레|주말|불금|금요일|토요일|일요일|동행|갈\s*분|가시는\s*분|고고/;
+const NOSHOW_RE = /노쇼|펑크|잠수|연락\s*두절|급취소|취소하|박제|비매너|거르|먹튀/;
+const PROMO_WORDS = ["유료", "입장료", "스폰", "후원", "팬트리", "온리팬스", "onlyfans", "신생방", "오픈!!!!", "단라방", "야단라", "초신생", "x.gd", "작업남", "섹꼼딸꼼"];
+const SPAM_RE = new RegExp("단라방|야단라|초신생|신생방|오픈\\s*!{2,}|끼리끼리\\s*[❌xX]|섹꼼딸꼼|기혼\\s*[❌xX]|돌싱\\s*[❌xX]|핫한\\s*방|입장은\\s*가볍게|전국구\\s*야단라|t\\.me/|x\\.gd/|조건만남|출장\\s*마사지|팬트리|온리팬스|onlyfans", "i");
+const ADULT_LABELS = new Set(["porn", "nudity", "sexual", "graphic-media"]);
+const DAY_KEYWORDS = [["월", /월요일/], ["화", /화요일/], ["수", /수요일/], ["목", /목요일/], ["금", /금요일|불금/], ["토", /토요일|불토/], ["일", /일요일/]];
+const WK_NAMES = ["월", "화", "수", "목", "금", "토", "일"];
+
+/* 유니코드 단어 경계(한글도 단어 문자로 취급) */
+const WB_PRE = "(?:^|[^\\p{L}\\p{N}_])";
+const WB_POST = "(?![\\p{L}\\p{N}_])";
+const AGES_RE = new RegExp(WB_PRE + "([67890]n|[2-5]0대|[67890]\\d년생)" + WB_POST, "iu");
+const SPECS_RE = new RegExp(WB_PRE + "(1[4-9]\\d[.\\s/]\\d{2,3}(?:[.\\s/][67890]n)?)" + WB_POST, "iu");
+
+/* ===================== 로컬 저장(localStorage) ===================== */
+const LS_HISTORY = "bsky-public-analyzer.history.v1";
+const LS_MY_HANDLE = "bsky-public-analyzer.myHandle.v1";
+const LS_CUSTOM_CLUBS = "bsky-public-analyzer.customClubs.v1";
+
+function lsGet(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return JSON.parse(raw);
+  } catch (e) { return fallback; }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* 저장소를 못 쓰는 브라우저는 넘어감 */ }
+}
+
+function getHistory() {
+  const rows = lsGet(LS_HISTORY, []);
+  if (!Array.isArray(rows)) return [];
+  return rows.slice()
+    .sort((a, b) => String(b && b.updatedAt || "").localeCompare(String(a && a.updatedAt || "")))
+    .slice(0, 12)
+    .filter(r => r && r.handle)
+    .map(r => ({ handle: r.handle, displayName: r.displayName || r.handle, region: r.region || "", ownerType: r.ownerType || "" }));
+}
+function saveHistory(handle, displayName, region, ownerType) {
+  try {
+    const rows = lsGet(LS_HISTORY, []);
+    const list = Array.isArray(rows) ? rows.filter(r => r && r.handle && r.handle !== handle) : [];
+    list.push({ handle: handle, displayName: displayName, region: region, ownerType: ownerType, updatedAt: new Date().toISOString() });
+    list.sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+    lsSet(LS_HISTORY, list.slice(0, 12));
+  } catch (e) { /* ignore */ }
+}
+function clearHistory() { lsSet(LS_HISTORY, []); }
+
+function getCustomClubs() {
+  const rows = lsGet(LS_CUSTOM_CLUBS, []);
+  if (!Array.isArray(rows)) return [];
+  return rows.filter(c => c && c.name).map(c => ({ name: c.name, region: c.region || "전국" }));
+}
+function addCustomClub(name, region) {
+  const rows = lsGet(LS_CUSTOM_CLUBS, []);
+  const list = Array.isArray(rows) ? rows.filter(c => c && c.name !== name) : [];
+  list.push({ name: name, region: region || "직접추가" });
+  lsSet(LS_CUSTOM_CLUBS, list);
+}
+function allClubList() {
+  const merged = new Map();
+  for (const c of SEED_CLUBS) merged.set(c.name, c);
+  for (const c of getCustomClubs()) if (!merged.has(c.name)) merged.set(c.name, c);
+  return Array.from(merged.values());
+}
+
+/* ===================== 네트워크 ===================== */
+const BS_PUBLIC = "https://public.api.bsky.app/xrpc/";
+const BS_API = "https://api.bsky.app/xrpc/";
+
+async function fetchJson(url, timeoutMs) {
+  if (!timeoutMs) timeoutMs = 8000;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+  try {
+    const res = await fetch(url, { method: "GET", signal: ctrl.signal });
+    if (!res.ok) {
+      const err = new Error("HTTP " + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function mapLimit(items, limit, fn) {
+  const results = new Array(items.length);
+  let idx = 0;
+  async function worker() {
+    while (idx < items.length) {
+      const i = idx++;
+      results[i] = await fn(items[i], i);
+    }
+  }
+  const workers = [];
+  const n = Math.min(limit, items.length);
+  for (let w = 0; w < n; w++) workers.push(worker());
+  await Promise.all(workers);
+  return results;
+}
+
+/* ===================== 기본 판별 헬퍼 ===================== */
+function normalizeHandle(raw) {
+  let s = String(raw == null ? "" : raw).trim().replace(/^@+/, "");
+  const m = /bsky\.app\/profile\/([^/?#]+)/i.exec(s);
+  if (m) s = m[1];
+  s = s.toLowerCase();
+  if (s && s.indexOf(".") === -1) s += ".bsky.social";
+  return s;
+}
+
+function getRegionsFromText(text) {
+  const t = text || "";
+  return REGION_MAP.filter(x => x.re.test(t)).map(x => x.label);
+}
+
+function shortBioTag(desc) {
+  const text = desc || "";
+  const regs = getRegionsFromText(text);
+  const roles = ROLE_WORDS.filter(w => text.indexOf(w) !== -1);
+  const parts = [];
+  if (regs.length) parts.push(regs[0]);
+  if (roles.length) parts.push(roles[0]);
+  return parts.length ? parts.join(" · ") : "미표기";
+}
+
+function stripHashtags(s) { return String(s || "").replace(/#\S+/g, " "); }
+
+function classifyOwner(name, bio, combined) {
+  const src = stripHashtags(name + "\n" + (bio || ""));
+  if (/관클|라운지|위치찾기|모임\s*운영|벙주/.test(src)) return "관클·모임 운영";
+  if (src.indexOf("찐부부") !== -1) return "찐부부";
+  if (src.indexOf("부부") !== -1 || src.indexOf("부커") !== -1) return "부부·커플(부커)";
+  if (src.indexOf("커플") !== -1) return "커플";
+  if (src.indexOf("네토남") !== -1) return "네토남";
+  if (src.indexOf("네토녀") !== -1) return "네토녀";
+  if (src.indexOf("초대남") !== -1 && !["부부", "커플", "여자", "솔녀"].some(w => src.indexOf(w) !== -1)) return "초대남";
+  if (src.indexOf("솔남") !== -1 && !["부부", "커플"].some(w => src.indexOf(w) !== -1)) return "솔남";
+  if (src.indexOf("솔녀") !== -1 && !["부부", "커플"].some(w => src.indexOf(w) !== -1)) return "솔녀";
+  /* 글 기반 추정도 해시태그를 빼고 판별 (#솔녀 같은 태그로 잘못 분류되지 않게) */
+  const fb = stripHashtags(combined || "");
+  if (fb.indexOf("부부") !== -1 || fb.indexOf("부커") !== -1) return "부부·커플(추정)";
+  if (fb.indexOf("커플") !== -1) return "커플(추정)";
+  if (fb.indexOf("솔남") !== -1) return "솔남(추정)";
+  if (fb.indexOf("솔녀") !== -1) return "솔녀(추정)";
+  return "미확인";
+}
+
+function tenureText(createdDate) {
+  if (!createdDate) return "미확인";
+  try {
+    const target = kstDateStrToDayNum(createdDate.slice(0, 10));
+    if (target === null) return "미확인";
+    const days = Math.max(0, todayKstDayNum() - target);
+    const years = Math.floor(days / 365);
+    const months = Math.floor((days % 365) / 30);
+    if (years >= 1) return months ? ("약 " + years + "년 " + months + "개월차") : ("약 " + years + "년차");
+    if (months >= 1) return "약 " + months + "개월차";
+    return "신규 (" + days + "일차)";
+  } catch (e) { return "미확인"; }
+}
+
+/* ===================== 프로필 · 글 분석 ===================== */
+function profileAndFeedUrl(handle, limit) {
+  return {
+    pUrl: BS_PUBLIC + "app.bsky.actor.getProfile?actor=" + encodeURIComponent(handle),
+    fUrl: BS_PUBLIC + "app.bsky.feed.getAuthorFeed?actor=" + encodeURIComponent(handle) + "&limit=" + limit + "&filter=posts_with_replies"
+  };
+}
+
+/* 프로필 조회 + 최근 글/답글 피드 조회 (피드 실패는 빈 배열로 허용) */
+async function fetchProfileAndFeed(handle, limit) {
+  const u = profileAndFeedUrl(handle, limit);
+  const profile = await fetchJson(u.pUrl, 8000);
+  let feed = [];
+  try { feed = (await fetchJson(u.fUrl, 8000)).feed || []; } catch (e) { feed = []; }
+  if (limit >= 45) state.profileCache[handle] = { profile: profile, feed: feed, limit: limit };
+  return { profile: profile, feed: feed };
+}
+
+async function analyzeProfileData(profile, feedItems, includePeers) {
+  if (includePeers === undefined) includePeers = true;
+  const handle = profile.handle || "";
+  const displayName = profile.displayName || handle;
+  const bio = profile.description || "";
+  const createdAtStr = (profile.createdAt || "").slice(0, 10);
+
+  const originals = [];
+  const replyTexts = [];
+  const replyCounts = new Map();
+  const replyNames = {};
+  const hashtagCounts = new Map();
+  const hourBuckets = new Map();
+  const weekdayCounts = new Map();
+  const meetDays = new Map();
+  const originalDates = [];   /* 직접 쓴 원본 글 날짜 (평균 작성 간격·최근 활동 판단용) */
+  const replyDelaysHours = [];
+  let adultCount = 0, repostCount = 0, replyCountTotal = 0;
+  let withImageCount = 0, withImageAndMeet = 0, withImageNoMeet = 0;
+  let invitePosts = 0, soloSignalPosts = 0;
+  const noshowHits = [];
+  const promoHits = [];
+  const meetPosts = [];
+
+  feedItems = feedItems || [];
+  for (const item of feedItems) {
+    const isRepost = !!(item.reason && String((item.reason || {}).$type || "").indexOf("Repost") !== -1);
+    if (isRepost) { repostCount++; continue; }
+
+    const p = item.post || {};
+    const rec = p.record || {};
+    const text = rec.text || "";
+    const createdAt = rec.createdAt || "";
+    const labels = (p.labels || []).map(l => l && l.val);
+    const recLabels = (((rec.labels || {}).values) || []).map(l => l && l.val);
+    const isAdult = labels.concat(recLabels).some(v => ADULT_LABELS.has(v));
+    if (isAdult) adultCount++;
+
+    for (const tag of findAll(/#([^\s#@.,!?]+)/, text)) bump(hashtagCounts, tag);
+
+    let dtKst = null;
+    if (createdAt) {
+      const d = new Date(createdAt);
+      if (!isNaN(d.getTime())) {
+        dtKst = d;
+        const kp = kstDateTimeParts(d);
+        if (kp.hour >= 6 && kp.hour < 12) bump(hourBuckets, "오전(06~12)");
+        else if (kp.hour >= 12 && kp.hour < 18) bump(hourBuckets, "오후(12~18)");
+        else if (kp.hour >= 18 && kp.hour < 23) bump(hourBuckets, "저녁(18~23)");
+        else bump(hourBuckets, "심야(23~06)");
+        bump(weekdayCounts, kp.weekday);
+      }
+    }
+
+    for (const m of findAll(NOSHOW_RE, text)) noshowHits.push(m);
+
+    const rep = item.reply;
+    if (rep) {
+      replyCountTotal++;
+      if (text) replyTexts.push(text.slice(0, 220));
+      const parentPost = rep.parent || {};
+      const pa = parentPost.author || {};
+      const ph = pa.handle || "";
+      if (ph && ph !== handle) {
+        bump(replyCounts, ph);
+        replyNames[ph] = pa.displayName || ph;
+        const pAt = (parentPost.record || {}).createdAt || "";
+        if (pAt && createdAt) {
+          const tPar = new Date(pAt), tRep = new Date(createdAt);
+          if (!isNaN(tPar.getTime()) && !isNaN(tRep.getTime())) {
+            const diffH = (tRep.getTime() - tPar.getTime()) / 3600000;
+            if (diffH >= 0 && diffH <= 720) replyDelaysHours.push(diffH);
+          }
+        }
+      }
+    } else {
+      const embed = p.embed || {};
+      const embImgs = embed.images || (embed.media && embed.media.images);
+      const hasImg = !!((embImgs && embImgs.length) || String(embed.$type || "").indexOf("video") !== -1);
+      const cleanedPostText = text.replace(NEG_OFF_CLAUSE_RE, " ");
+      const hasMeet = OFF_MEET_WORDS.some(w => cleanedPostText.indexOf(w) !== -1);
+      const hasInv = INVITE_WORDS.some(w => cleanedPostText.indexOf(w) !== -1);
+      const hasSolo = SOLO_ONLY_WORDS.some(w => text.indexOf(w) !== -1);
+      if (hasImg) {
+        withImageCount++;
+        if (hasMeet) withImageAndMeet++; else withImageNoMeet++;
+      }
+      if (hasInv) invitePosts++;
+      if (hasSolo) soloSignalPosts++;
+
+      const rkey = (p.uri || "").split("/").pop();
+      const postObj = {
+        uri: p.uri || "",
+        date: createdAt.slice(0, 10),
+        iso: createdAt,
+        text: text.slice(0, 280),
+        likes: p.likeCount || 0,
+        replies: p.replyCount || 0,
+        isAdult: isAdult,
+        hasImg: hasImg,
+        hasMeet: hasMeet,
+        url: "https://bsky.app/profile/" + handle + "/post/" + rkey
+      };
+      originals.push(postObj);
+      if (hasMeet) {
+        meetPosts.push(postObj);
+        if (dtKst) bump(meetDays, WK_NAMES[kstDateTimeParts(dtKst).weekday]);
+        for (const dk of DAY_KEYWORDS) if (dk[1].test(text)) bump(meetDays, dk[0]);
+      }
+      if (createdAt) {
+        const d = new Date(createdAt);
+        if (!isNaN(d.getTime())) originalDates.push(d);
+      }
+    }
+  }
+
+  /* 고정 글(상세 소개글 역할) 본문·이미지 설명 불러오기 */
+  const pinnedUri = (profile.pinnedPost || {}).uri;
+  let pinnedInfo = null;
+  let pinnedTextExtra = "";
+  if (pinnedUri) {
+    try {
+      const gd = await fetchJson(BS_PUBLIC + "app.bsky.feed.getPosts?uris=" + encodeURIComponent(pinnedUri), 5000);
+      const plist = gd.posts || [];
+      if (plist.length) {
+        const ppPost = plist[0];
+        const ppRec = ppPost.record || {};
+        const ppTxt = (ppRec.text || "").trim();
+        const ppEmb = ppPost.embed || {};
+        const ppImgs = ppEmb.images || (ppEmb.media && ppEmb.media.images) || [];
+        const imgAlts = ppImgs.map(im => String((im && im.alt) || "").trim()).filter(Boolean);
+        const ppRkey = (ppPost.uri || "").split("/").pop();
+        pinnedTextExtra = [ppTxt].concat(imgAlts).filter(Boolean).join("\n");
+        pinnedInfo = {
+          text: ppTxt.slice(0, 500),
+          date: (ppRec.createdAt || "").slice(0, 10),
+          hasImage: ppImgs.length > 0,
+          imageCount: ppImgs.length,
+          imgAlts: imgAlts.slice(0, 4),
+          url: "https://bsky.app/profile/" + handle + "/post/" + ppRkey
+        };
+      }
+    } catch (e) { /* 고정 글 조회 실패는 무시 */ }
+  }
+
+  /* 분석 텍스트: 자기소개 + 고정 글 + 최근 원본 글 + 교류 댓글 본문 (지역은 닉네임+자기소개만!) */
+  const bioAndPin = bio + (pinnedTextExtra ? "\n" + pinnedTextExtra : "");
+  const combined = bioAndPin + "\n" + originals.map(x => x.text).join("\n") + (replyTexts.length ? "\n" + replyTexts.join("\n") : "");
+  const cleanedCombined = combined.replace(NEG_OFF_CLAUSE_RE, " ");
+  const bioForRegion = displayName + "\n" + bio;
+  const regions = getRegionsFromText(bioForRegion);
+  const ages = unique(findAll(AGES_RE, combined));
+  const specs = unique(findAll(SPECS_RE, bio));
+  const dmMatch = /주량[^\n,]*/.exec(bio) || /소주\s*\d+\s*병[^\n,]*/.exec(combined);
+  const drink = dmMatch ? dmMatch[0].trim() : "";
+
+  const roles = ROLE_WORDS.filter(w => combined.indexOf(w) !== -1);
+  const tastes = TASTE_WORDS.filter(w => combined.indexOf(w) !== -1);
+  const ownerType = classifyOwner(displayName, bio, combined);
+  const isOnlineOnly = NO_OFF_RE.test(bioAndPin);
+  const noBdsmDeclared = NO_BDSM_RE.test(bioAndPin);
+
+  /* BDSM 상세 (성향 없음 명시 시 오탐지 방지, 피드·댓글 내용까지 반영) */
+  const bdsmDetail = {};
+  const bdsmAll = [];
+  if (!noBdsmDeclared) {
+    for (const grp of Object.keys(BDSM_GROUPS)) {
+      const words = BDSM_GROUPS[grp];
+      const found = words.filter(w => {
+        if (/^[\x00-\x7F]*$/.test(w)) {
+          return new RegExp(WB_PRE + escRe(w) + WB_POST, "u").test(cleanedCombined);
+        }
+        return cleanedCombined.indexOf(w) !== -1;
+      });
+      if (found.length) {
+        bdsmDetail[grp] = found;
+        for (const f of found) bdsmAll.push(f);
+      }
+    }
+  }
+  const bdsmSummary = noBdsmDeclared
+    ? "성향 없음 (소개글 명시)"
+    : (Object.keys(bdsmDetail).length
+        ? Object.keys(bdsmDetail).map(k => k + ": " + bdsmDetail[k].join(", ")).join(" · ")
+        : "명시된 키워드 없음");
+
+  /* 모임 스타일 / 확장된 선호 유형 (부정 표현 제거 + 온라인 전용·사진 위주 우선 분리) */
+  let styleFound = MEETING_STYLES.filter(s => ["온라인", "1:1 만남", "쓰리썸", "갱뱅", "야노", "노타(노래타운)"].indexOf(s) === -1 && cleanedCombined.indexOf(s) !== -1);
+  if (cleanedCombined.indexOf("1:1") !== -1 && cleanedCombined.indexOf("초대") !== -1 && styleFound.indexOf("1:1 초대") === -1) styleFound.unshift("1:1 초대");
+  let prefTags = [];
+  for (const pm of PLAY_PREF_MAP) {
+    if (pm[1].test(cleanedCombined)) {
+      if (prefTags.indexOf(pm[0]) === -1) prefTags.push(pm[0]);
+      if (styleFound.indexOf(pm[0]) === -1) styleFound.push(pm[0]);
+    }
+  }
+  if (isOnlineOnly) {
+    styleFound = ["온라인"];
+    if (/야노|야외\s*(섹|노출|플)?|야섹/.test(cleanedCombined)) styleFound.push("야노");
+    prefTags = ["온라인 전용"].concat(prefTags.filter(p => ["야노", "사진·영상", "코스/란제리", "얼공", "노얼공", "SM/BDSM"].indexOf(p) !== -1));
+  }
+  else if (meetPosts.length === 0 && withImageCount >= 2 && styleFound.indexOf("온라인") === -1) styleFound.push("온라인");
+
+  /* 최근 글의 남들 댓글 → 예상 인상 태그 (최대 6개 글, 병렬 조회) */
+  const cmpImpTuple = (a, b) => {
+    const ia = a.hasImg ? 1 : 0, ib = b.hasImg ? 1 : 0;
+    if (ia !== ib) return ib - ia;
+    const ra = a.replies || 0, rb = b.replies || 0;
+    if (ra !== rb) return rb - ra;
+    const da = String(a.date || ""), db = String(b.date || "");
+    return da < db ? 1 : (da > db ? -1 : 0);
+  };
+  const impCandidates = originals
+    .filter(x => x.uri && (x.replies || 0) > 0)
+    .sort(cmpImpTuple)
+    .slice(0, 6);
+  const otherImpCounts = new Map();
+  let otherImpSamples = 0;
+  const otherImpExamples = {};
+  if (impCandidates.length) {
+    const threads = await mapLimit(impCandidates, 6, async c => {
+      try {
+        return await fetchJson(BS_PUBLIC + "app.bsky.feed.getPostThread?uri=" + encodeURIComponent(c.uri) + "&depth=1", 5000);
+      } catch (e) { return null; }
+    });
+    for (const th of threads) {
+      if (!th) continue;
+      for (const rnode of (((th.thread || {}).replies) || [])) {
+        const rp = rnode.post || {};
+        const ra = rp.author || {};
+        const rh = String(ra.handle || "").toLowerCase();
+        if (!rh || rh === handle.toLowerCase()) continue;
+        const rtxt = String((rp.record || {}).text || "").trim();
+        if (!rtxt) continue;
+        otherImpSamples++;
+        for (const grp of IMPRESSION_GROUPS) {
+          const m = grp[1].exec(rtxt);
+          if (m) {
+            bump(otherImpCounts, grp[0]);
+            if (!otherImpExamples[grp[0]]) otherImpExamples[grp[0]] = [];
+            const tok = m[0];
+            if (otherImpExamples[grp[0]].indexOf(tok) === -1 && otherImpExamples[grp[0]].length < 3) otherImpExamples[grp[0]].push(tok);
+          }
+        }
+      }
+    }
+  }
+  const otherImpressions = {
+    replyCount: otherImpSamples,
+    postCount: impCandidates.length,
+    items: topSorted(otherImpCounts, 100).map(e => ({ label: e[0], count: e[1], samples: otherImpExamples[e[0]] || [] }))
+  };
+
+  const hasRealInvite = ["초대남", "초대녀", "1:1 초대"].some(w => cleanedCombined.indexOf(w) !== -1) || invitePosts >= 1;
+  let purpose;
+  if (isOnlineOnly) purpose = "온라인 전용 · 사진 공유 (오프/초대 X)";
+  else if (cleanedCombined.indexOf("건오") !== -1) purpose = "건오(건전 오프) 성향 언급";
+  else if (meetPosts.length === 0 && withImageCount >= 2) purpose = "온라인·사진 소통 중심 (추정)";
+  else if (meetPosts.length >= 1 && hasRealInvite) purpose = "초대·성인 모임 중심 (추정)";
+  else if (meetPosts.length >= 1 && ["스와핑", "관클", "야하게", "방술", "대벙", "소벙"].some(w => cleanedCombined.indexOf(w) !== -1)) purpose = "성인 모임·교류 중심 (추정)";
+  else if (["목적성 만남 싫", "친목", "수다", "친구"].some(w => cleanedCombined.indexOf(w) !== -1)) purpose = "친목·소통 중시 (추정)";
+  else purpose = "일반 교류형 (미확인)";
+
+  for (const w of PROMO_WORDS) {
+    if (combined.toLowerCase().indexOf(w.toLowerCase()) !== -1) promoHits.push(w);
+  }
+
+  const bioLines = bio.split("\n").map(ln => ln.trim()).filter(Boolean);
+  const boundaries = bioLines.filter(ln => /싫어|사양|차단|거절|안\s*드려|안\s*받|금지|피드\s*없|목적성|비흡연|담배|매너/.test(ln));
+
+  const dmRaw = (((profile.associated || {}).chat || {}).allowIncoming) || "unknown";
+  const dmText = ({ all: "전체 열림 (누구나 DM)", following: "팔로잉만 DM", none: "DM 닫힘" })[dmRaw] || "확인 불가";
+
+  /* 계정 나이 & 참고 배지 (순화된 표현) */
+  let daysOld = 999;
+  const createdDayNum = kstDateStrToDayNum(createdAtStr);
+  if (createdDayNum !== null) daysOld = Math.max(0, todayKstDayNum() - createdDayNum);
+  const warnings = [];
+  const postsCnt = profile.postsCount || 0;
+  const flwErs = profile.followersCount || 0;
+  const flwIng = profile.followsCount || 0;
+  if (daysOld < 30 && flwIng >= 200) warnings.push("신규 계정 + 팔로잉 폭증 주의");
+  if (daysOld < 30) warnings.push("최근 생성 계정 (가입 " + daysOld + "일차) — 사전 확인 권장");
+  else if (daysOld < 90) warnings.push("비교적 신규 계정 (가입 약 " + Math.max(1, Math.floor(daysOld / 30)) + "개월차) — 사전 확인 권장");
+  if (postsCnt === 0) warnings.push("피드 없음 (게시물 0건) — 공개 활동 이력 확인 권장");
+  else if (postsCnt <= 3) warnings.push("피드 매우 적음 (게시물 " + postsCnt + "건) — 공개 활동 이력 확인 권장");
+  if (flwIng > flwErs && flwIng >= 10) warnings.push("팔로워보다 팔로잉이 많음 (팔로잉 " + flwIng.toLocaleString() + " / 팔로워 " + flwErs.toLocaleString() + ") — 참고");
+  if (noshowHits.length) warnings.push("일정 취소·변경 관련 키워드 언급 " + noshowHits.length + "회");
+
+  /* 공개 활동 이력 (중립·존중 표현) */
+  let noshowLevel;
+  if (postsCnt === 0) noshowLevel = "참고 (피드 없음 · 공개 이력 확인 권장)";
+  else if (unique(noshowHits).length >= 2) noshowLevel = "참고 (일정 취소·변경 관련 글 확인 권장)";
+  else if (daysOld < 30 && postsCnt <= 3) noshowLevel = "참고 (최근 생성 + 피드 매우 적음)";
+  else if (meetPosts.length >= 2 && daysOld >= 180 && replyCountTotal >= 5) noshowLevel = "안정적 (장기 활동 · 실제 후기 있음)";
+  else if (daysOld < 30 || postsCnt < 5) noshowLevel = "확인 권장 (신규 · 글 적음)";
+  else noshowLevel = "보통 (특이 사항 없음)";
+
+  /* 최근 활동 5단계: 원본 글 날짜 기준, 이모티콘 없이 간결 표기 */
+  let lastActiveDays = null;
+  if (originalDates.length) {
+    let latestTime = -Infinity;
+    for (const d of originalDates) if (d.getTime() > latestTime) latestTime = d.getTime();
+    lastActiveDays = Math.max(0, Math.floor((Date.now() - latestTime) / 86400000));
+  }
+  let activityStatus, activityStatusNote;
+  if (lastActiveDays === null) {
+    activityStatus = "기록 없음";
+    activityStatusNote = "피드·댓글 기록 없음";
+  } else if (lastActiveDays <= 7) {
+    const dayTxt = lastActiveDays === 0 ? "오늘" : (lastActiveDays + "일 전");
+    activityStatus = "활발 · " + dayTxt;
+    activityStatusNote = "활발 · " + dayTxt;
+  } else if (lastActiveDays <= 30) {
+    activityStatus = "보통 · " + lastActiveDays + "일 전";
+    activityStatusNote = activityStatus;
+  } else if (lastActiveDays <= 90) {
+    activityStatus = "뜸함 · " + lastActiveDays + "일 전";
+    activityStatusNote = activityStatus;
+  } else if (lastActiveDays <= 180) {
+    const mo = Math.max(3, Math.floor(lastActiveDays / 30));
+    activityStatus = "휴면 · " + mo + "개월 전";
+    activityStatusNote = activityStatus;
+  } else {
+    const mo = Math.max(6, Math.floor(lastActiveDays / 30));
+    activityStatus = "저활동 · " + mo + "개월 전";
+    activityStatusNote = activityStatus;
+  }
+
+  /* 공개 대댓글 답장 속도(중앙값) */
+  let avgReplySpeed = "표본 부족";
+  if (replyDelaysHours.length) {
+    replyDelaysHours.sort((a, b) => a - b);
+    const med = replyDelaysHours[Math.floor(replyDelaysHours.length / 2)];
+    if (med < 1) avgReplySpeed = "매우 빠름 (약 " + Math.max(1, Math.round(med * 60)) + "분 내외)";
+    else if (med < 24) avgReplySpeed = "보통 (약 " + fmt1(med) + "시간 내외)";
+    else avgReplySpeed = "느린 편 (약 " + fmt1(med / 24) + "일 내외)";
+  }
+
+  /* 교류 상위 & 유사 계정 */
+  let topReplies = [];
+  let similarAccounts = [];
+  let peerCouple = 0, peerSolo = 0, peerSameRegion = 0;
+
+  if (includePeers) {
+    const topHandles = topSorted(replyCounts, 8).map(e => e[0]);
+    const replyProfiles = {};
+    if (topHandles.length) {
+      try {
+        const qs = topHandles.map(h => "actors=" + encodeURIComponent(h)).join("&");
+        const rpData = await fetchJson(BS_PUBLIC + "app.bsky.actor.getProfiles?" + qs, 6000);
+        for (const pr of (rpData.profiles || [])) replyProfiles[pr.handle] = shortBioTag(pr.description || "");
+      } catch (e) { /* ignore */ }
+    }
+    topReplies = topHandles.map(h => ({
+      handle: h,
+      name: replyNames[h] || h,
+      count: replyCounts.get(h),
+      tag: Object.prototype.hasOwnProperty.call(replyProfiles, h) ? replyProfiles[h] : "미표기"
+    }));
+    const peerTags = topReplies.map(x => x.tag);
+    peerCouple = peerTags.filter(t => /부부|부커|커플/.test(t)).length;
+    peerSolo = peerTags.filter(t => /솔남|솔녀|초대남/.test(t)).length;
+    const primaryRegion = regions.length ? regions[0] : "";
+    peerSameRegion = peerTags.filter(t => !!primaryRegion && t.indexOf(primaryRegion) !== -1).length;
+  }
+
+  const fcProf = profile.followersCount || 0;
+  let popularityBadge = "";
+  if ((peerCouple >= 2 && fcProf >= 300) || (fcProf >= 1000 && peerCouple >= 1)) popularityBadge = "★ 부부교류·인기";
+  else if (fcProf >= 1000) popularityBadge = "★ 인기 계정";
+  else if (peerCouple >= 2) popularityBadge = "★ 부부교류 활발";
+  else if (fcProf >= 150) popularityBadge = "★ 팔로워 활발";
+
+  /* 비슷한 성향 계정 추천 (인기 배지 유무와 관계없이 항상 계산) */
+  if (includePeers) {
+    try {
+      const candidates = new Map();
+      for (const x of topReplies) candidates.set(x.handle, { handle: x.handle, displayName: x.name, description: "", interacted: true });
+      try {
+        const flw = await fetchJson(BS_PUBLIC + "app.bsky.graph.getFollows?actor=" + encodeURIComponent(handle) + "&limit=30", 6000);
+        for (const f of (flw.follows || [])) {
+          const fh = f.handle || "";
+          if (fh && fh !== handle) {
+            const prev = candidates.get(fh);
+            candidates.set(fh, {
+              handle: fh,
+              displayName: f.displayName || fh,
+              description: f.description || "",
+              interacted: !!(prev && prev.interacted)
+            });
+          }
+        }
+      } catch (e) { /* ignore */ }
+      const missing = [];
+      candidates.forEach(c => { if (!c.description && missing.length < 12) missing.push(c.handle); });
+      if (missing.length) {
+        try {
+          const qs = missing.map(h => "actors=" + encodeURIComponent(h)).join("&");
+          const mp = await fetchJson(BS_PUBLIC + "app.bsky.actor.getProfiles?" + qs, 6000);
+          for (const pr of (mp.profiles || [])) {
+            const ph = pr.handle;
+            if (candidates.has(ph)) candidates.get(ph).description = pr.description || "";
+          }
+        } catch (e) { /* ignore */ }
+      }
+      const myRl = new Set(roles);
+      const myT = new Set(tastes);
+      const scored = [];
+      candidates.forEach(c => {
+        const desc = c.description || "";
+        const cr = new Set(getRegionsFromText(desc));
+        const crl = new Set(ROLE_WORDS.filter(w => desc.indexOf(w) !== -1));
+        const ct = new Set(TASTE_WORDS.filter(w => desc.indexOf(w) !== -1));
+        let sc = 0;
+        const rs = [];
+        const sharedRegions = regions.filter(r => cr.has(r));
+        if (sharedRegions.length) { sc += 4; rs.push("같은 지역 " + sharedRegions[0]); }
+        if (ROLE_WORDS.some(w => myRl.has(w) && crl.has(w))) { sc += 3; rs.push("비슷한 구분"); }
+        if (TASTE_WORDS.some(w => myT.has(w) && ct.has(w))) { sc += 4; rs.push("취향 일치"); }
+        if (c.interacted) { sc += 2; rs.push("직접 교류"); }
+        if (sc >= 3 && (cr.size || crl.size || ct.size)) {
+          scored.push({ handle: c.handle, name: c.displayName, tag: shortBioTag(desc), reasons: rs.slice(0, 3), score: sc });
+        }
+      });
+      scored.sort((a, b) => b.score - a.score);
+      similarAccounts = scored.slice(0, 6);
+    } catch (e) { /* ignore */ }
+  }
+
+  let avgGapDays = null;
+  if (originalDates.length >= 2) {
+    const sortedDates = originalDates.slice().sort((a, b) => b.getTime() - a.getTime());
+    let sum = 0;
+    for (let i = 0; i < sortedDates.length - 1; i++) sum += (sortedDates[i].getTime() - sortedDates[i + 1].getTime()) / 86400000;
+    avgGapDays = round1(sum / (sortedDates.length - 1));
+  }
+
+  const totalFetched = Math.max(feedItems.length, 1);
+  const repostRatio = Math.round(repostCount * 100 / totalFetched);
+  const replyRatio = Math.round(replyCountTotal * 100 / totalFetched);
+  const latestIso = feedItems.length ? ((((feedItems[0] || {}).post || {}).record || {}).createdAt || "") : "";
+  let daysSince = null;
+  if (latestIso) {
+    const d = new Date(latestIso);
+    if (!isNaN(d.getTime())) daysSince = Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+
+  const signals = [];
+  let activityScore = 50;
+  let activityShort = "혼합 · 일상";
+  let activityType;
+  if (daysSince !== null && daysSince >= 60) {
+    activityType = "휴면·저활동 추정";
+    activityShort = "휴면";
+    activityScore = null;
+    signals.push("최근 글 " + daysSince + "일 전");
+  } else if (repostRatio >= 65 && originals.length <= 3) {
+    activityType = "리포스트·눈팅 위주 추정";
+    activityShort = "눈팅 위주";
+    activityScore = 18;
+    signals.push("리포스트 " + repostRatio + "%");
+  } else if (isOnlineOnly) {
+    const isNeto = /네토|구경꾼|와이프|아내/.test(bioAndPin + "\n" + combined);
+    activityType = isNeto ? "온라인 활동 · 나홀로 네토/사진형 (추정)" : "온라인 활동 · 사진 공유형 (추정)";
+    activityShort = "온라인 전용";
+    activityScore = 8;
+    signals.push("소개글에 오프·초대 없음 명시");
+  } else if (meetPosts.length >= 2 || (invitePosts >= 1 && meetPosts.length >= 1)) {
+    activityType = "오프 모임·교류 활발형 (추정)";
+    activityShort = "오프 활발";
+    activityScore = Math.min(96, 72 + meetPosts.length * 4 + invitePosts * 4);
+    signals.push("모임·만남 언급 " + meetPosts.length + "건");
+    if (invitePosts) signals.push("초대·모집 " + invitePosts + "건");
+  } else if (withImageCount >= 3 && withImageAndMeet === 0) {
+    activityType = "온라인·사진 업로드 위주 추정";
+    activityShort = "온라인 사진";
+    activityScore = 22;
+    signals.push("사진·영상 " + withImageCount + "건 중 만남 언급 0건");
+  } else if (originals.length && meetPosts.length === 0 && replyCountTotal <= 2) {
+    activityType = "온라인 소통 위주 추정";
+    activityShort = "온라인 소통";
+    activityScore = 35;
+    signals.push("오프·모임 언급 없음");
+  } else {
+    activityType = "일반 일상·교류형 (추정)";
+    activityShort = "혼합 · 일상";
+    activityScore = Math.min(68, 46 + meetPosts.length * 10);
+  }
+  if (soloSignalPosts) signals.push("단독/온라인 표현 " + soloSignalPosts + "건");
+
+  const topMeetDays = topSorted(meetDays, 3).map(e => e[0] + "(" + e[1] + ")");
+  const peakTime = hourBuckets.size ? topSorted(hourBuckets, 1)[0][0] : "미확인";
+  const peakDay = weekdayCounts.size ? WK_NAMES[topSorted(weekdayCounts, 1)[0][0]] : "미확인";
+
+  const entryNotes = [];
+  if (dmRaw === "none") entryNotes.push("DM 닫힘");
+  else if (dmRaw === "following") entryNotes.push("팔로잉만 DM");
+  if (/피드\s*없|유령|빈\s*계정/.test(bio)) entryNotes.push("빈 계정 답장 X");
+  if (/목적성/.test(bio)) entryNotes.push("목적성 접근 거부");
+  if (/담배|비흡연/.test(bio)) entryNotes.push("비흡연 선호");
+  const entryLevel = entryNotes.length >= 3 ? "까다로움 (조건 확인)" : (entryNotes.length ? "보통 (기본 매너)" : "열려 있는 편");
+
+  /* 1) 단골 교류 지인 수 (2회 이상 댓글) */
+  let activePeerCount = 0;
+  replyCounts.forEach(c => { if (c >= 2) activePeerCount++; });
+
+  /* 2) 말투·분위기 추정 */
+  const origJoined = originals.map(x => x.text).join("\n");
+  const laughHits = (origJoined.match(/ㅋ{2,}|ㅎ{2,}|[🤣😂😆🤭😄😁]/gu) || []).length;
+  const warmHits = (origJoined.match(/[♥♡❤💖💕🥰😘🤗😊~]+|감사|반갑|좋은\s*하루|고맙/gu) || []).length;
+  const ruleHits = boundaries.length + (bio.match(/금지|사양|차단|거절|필수|지켜|예의|매너/g) || []).length;
+  const toneLabel = ruleHits >= 3 ? "직설·규칙 중시파"
+    : ((laughHits >= 5 && laughHits >= warmHits) ? "유쾌·가벼운 수다파"
+    : (warmHits >= 4 ? "다정·친화적인 편" : "담백·차분한 일상형"));
+
+  /* 3) 첫 DM 한 줄 팁 */
+  const dmTips = [];
+  if (dmRaw === "none") dmTips.push("DM이 닫혀 있어 공개 댓글 교류부터 추천");
+  else if (dmRaw === "following") dmTips.push("팔로잉만 DM 가능 · 먼저 팔로우/댓글 인사 추천");
+  if (isOnlineOnly) dmTips.push("오프·초대 제안 X, 사진·일상 공감 인사만");
+  else if (cleanedCombined.indexOf("건오") !== -1) dmTips.push("급한 만남 제안보다 가벼운 건오/티타임부터");
+  else if (/피드\s*없|유령|빈\s*계정/.test(bio)) dmTips.push("간단한 자기소개·지역·연령 먼저 밝히기");
+  else if (/목적성/.test(bio)) dmTips.push("직설적 제안보다 편한 안부·공통 관심사로 시작");
+  else dmTips.push("지역·취향 한 줄과 정중한 첫인사로 가볍게 시작");
+  const dmTip = dmTips.slice(0, 2).join(" · ");
+
+  /* 4) 피드에 자주 쓰는 단어 */
+  const STOP_WORDS = new Set([
+    "너무","정말","진짜","오늘","내일","어제","그냥","조금","많이","다시","항상","같이","우리",
+    "저희","나는","내가","이거","저거","그거","여기","저기","거기","하고","있는","없는","하는",
+    "되는","해서","하면","그래도","그리고","하지만","그래서","때문","같은","같아","같아요",
+    "좋아","좋아요","좋은","있어요","없어요","해요","했어요","합니다","입니다","있습니다","네요",
+    "에서","으로","까지","부터","처럼","보다","이번","다음","요즘","지금","아직","벌써","계속",
+    "모두","혼자","다른","어떤","이런","그런","있는지","없는지","거예요","봅니다","봤어요","됩니다","않아","않고","않는","보고"
+  ]);
+  const wordCounts = new Map();
+  for (const x of originals) {
+    const t = x.text.replace(/https?:\/\/\S+|#\S+|@\S+/g, " ");
+    const ws = t.match(/[가-힣]{2,6}/g) || [];
+    for (const w of ws) {
+      const wsStem = w.replace(/(은|는|이|가|을|를|에|의|로|도|만|와|과)$/, "");
+      if (wsStem.length < 2 || STOP_WORDS.has(wsStem) || STOP_WORDS.has(w)) continue;
+      bump(wordCounts, wsStem);
+    }
+  }
+  const topWords = topSorted(wordCounts, 12).filter(e => e[1] >= 2).slice(0, 10).map(e => ({ word: e[0], count: e[1] }));
+
+  return {
+    profile: {
+      handle: handle,
+      displayName: displayName,
+      description: bio,
+      createdAt: createdAtStr,
+      tenure: tenureText(createdAtStr),
+      followersCount: profile.followersCount || 0,
+      followsCount: profile.followsCount || 0,
+      postsCount: profile.postsCount || 0,
+      url: "https://bsky.app/profile/" + handle
+    },
+    analysis: {
+      ownerType: ownerType,
+      regions: regions,
+      ages: ages,
+      specs: specs,
+      drink: drink,
+      roles: roles,
+      tastes: tastes,
+      bdsmDetail: bdsmDetail,
+      bdsmSummary: bdsmSummary,
+      bdsmAll: unique(bdsmAll),
+      meetingStyles: styleFound,
+      prefTags: prefTags,
+      otherImpressions: otherImpressions,
+      activityScore: activityScore,
+      activityShort: activityShort,
+      purpose: purpose,
+      topMeetDays: topMeetDays,
+      noshowLevel: noshowLevel,
+      warnings: warnings,
+      avgReplySpeed: avgReplySpeed,
+      offCount: meetPosts.length,
+      offLatestDate: meetPosts.length ? meetPosts[0].date : "",
+      activityStatus: activityStatus,
+      activityStatusNote: activityStatusNote,
+      activityStatusDays: lastActiveDays,
+      invitePosts: invitePosts,
+      withImageCount: withImageCount,
+      withImageAndMeet: withImageAndMeet,
+      withImageNoMeet: withImageNoMeet,
+      repostRatio: repostRatio,
+      replyRatio: replyRatio,
+      avgGapDays: avgGapDays,
+      peakTime: peakTime,
+      peakDay: peakDay,
+      activePeerCount: activePeerCount,
+      toneLabel: toneLabel,
+      dmTip: dmTip,
+      topWords: topWords,
+      activityType: activityType,
+      isOnlineOnly: isOnlineOnly,
+      replyTextCount: replyTexts.length,
+      signals: signals,
+      entryLevel: entryLevel,
+      entryNotes: entryNotes,
+      promoHits: promoHits.slice(0, 6),
+      hashtags: topSorted(hashtagCounts, 8).map(e => ({ tag: e[0], count: e[1] })),
+      boundaries: boundaries,
+      dmText: dmText,
+      topReplies: topReplies,
+      replyHandles: topSorted(replyCounts, 30).map(e => e[0]),
+      similarAccounts: similarAccounts,
+      peerCouple: peerCouple,
+      peerSolo: peerSolo,
+      peerSameRegion: peerSameRegion,
+      popularityBadge: popularityBadge,
+      pinnedPost: pinnedInfo,
+      originals: originals.slice(0, 12),
+      originalsCount: originals.length,
+      adultCount: adultCount,
+      latestIso: latestIso
+    }
+  };
+}
+
+/* ===================== API: 프로필 분석 ===================== */
+async function apiProfile(actorRaw) {
+  const handle = normalizeHandle(actorRaw);
+  if (!handle || handle.length < 4) throw new Error("올바른 블루스카이 아이디를 입력해 주세요.");
+  let pf;
+  try {
+    pf = await fetchProfileAndFeed(handle, 60);
+  } catch (e) {
+    if (e && (e.status === 400 || e.status === 404)) throw new Error("계정을 찾지 못했어요 (@" + handle + ")");
+    if (e && e.status) throw new Error("블루스카이 조회 오류 (" + e.status + ")");
+    throw new Error("블루스카이 연결 실패. 잠시 후 다시 시도해 주세요.");
+  }
+  const res = await analyzeProfileData(pf.profile, pf.feed, true);
+  /* 본인 요청 커스텀 소개 (@kidari.bsky.social → 커피수다전문) */
+  const customIntro = {
+    "kidari.bsky.social": {
+      ownerType: "커피수다전문",
+      purpose: "커피수다전문",
+      dmTip: "커피수다전문 계정 — 가벼운 커피·일상 수다로 편하게 인사해 보세요!"
+    }
+  }[String(res.profile.handle || "").toLowerCase()];
+  if (customIntro) {
+    res.analysis.ownerType = customIntro.ownerType;
+    res.analysis.purpose = customIntro.purpose;
+    res.analysis.dmTip = customIntro.dmTip;
+  }
+  saveHistory(res.profile.handle, res.profile.displayName, res.analysis.regions.slice(0, 2).join(", "), res.analysis.ownerType);
+  res.ok = true;
+  res.history = getHistory();
+  return res;
+}
+
+/* ===================== API: 2단계 관계도 ===================== */
+function extractReplyPeers(feed, selfHandle) {
+  const counts = new Map();
+  const names = {};
+  for (const item of (feed || [])) {
+    const post = item.post || {};
+    const reply = item.reply || {};
+    const parent = reply.parent || {};
+    const pa = parent.author || {};
+    const ph = pa.handle || "";
+    if (ph && ph !== selfHandle && ph.slice(-8) !== ".invalid") {
+      bump(counts, ph);
+      names[ph] = pa.displayName || ph;
+    } else if ((post.author || {}).handle !== selfHandle) {
+      const ah = (post.author || {}).handle || "";
+      if (ah && ah.slice(-8) !== ".invalid") {
+        bump(counts, ah);
+        names[ah] = (post.author || {}).displayName || ah;
+      }
+    }
+  }
+  return { counts: counts, names: names };
+}
+
+/* 최근 90일 피드 커서 페이지네이션 (최대 300개) */
+async function fetchFeed90d(handle, maxItems) {
+  if (!maxItems) maxItems = 300;
+  const cutoff = Date.now() - 90 * 86400000;
+  const out = [];
+  let cursor = null;
+  while (out.length < maxItems) {
+    let url = BS_PUBLIC + "app.bsky.feed.getAuthorFeed?actor=" + encodeURIComponent(handle) + "&limit=100&filter=posts_with_replies";
+    if (cursor) url += "&cursor=" + encodeURIComponent(cursor);
+    let data;
+    try { data = await fetchJson(url, 6000); } catch (e) { break; }
+    const batch = data.feed || [];
+    if (!batch.length) break;
+    let stop = false;
+    for (const item of batch) {
+      const post = item.post || {};
+      const rec = post.record || {};
+      const rawTs = rec.createdAt || post.indexedAt || "";
+      let dt = null;
+      if (rawTs) { const d = new Date(rawTs); if (!isNaN(d.getTime())) dt = d.getTime(); }
+      if (dt !== null && dt < cutoff) { stop = true; continue; }
+      out.push(item);
+      if (out.length >= maxItems) { stop = true; break; }
+    }
+    cursor = data.cursor;
+    if (stop || !cursor) break;
+  }
+  return out;
+}
+
+/* 상대가 내 글에 남긴 댓글 작성자도 교류로 합산 (최근 글 최대 maxPosts개 병렬 조회) */
+async function fetchIncomingReplyPeers(feed, selfHandle, maxPosts) {
+  if (!maxPosts) maxPosts = 16;
+  const uris = [];
+  const seen = new Set();
+  for (const item of (feed || [])) {
+    const post = item.post || {};
+    if (item.reason) continue;
+    const ah = (post.author || {}).handle || "";
+    if (ah !== selfHandle) continue;
+    if ((post.replyCount || 0) <= 0) continue;
+    const uri = post.uri || "";
+    if (!uri || seen.has(uri)) continue;
+    seen.add(uri);
+    uris.push(uri);
+    if (uris.length >= maxPosts) break;
+  }
+  const counts = new Map();
+  const names = {};
+  if (!uris.length) return { counts: counts, names: names };
+  const results = await mapLimit(uris, 8, async u => {
+    try {
+      return await fetchJson(BS_PUBLIC + "app.bsky.feed.getPostThread?uri=" + encodeURIComponent(u) + "&depth=1", 5000);
+    } catch (e) { return {}; }
+  });
+  for (const data of results) {
+    const th = (data || {}).thread || {};
+    for (const r of (th.replies || [])) {
+      const rp = r.post || {};
+      const au = rp.author || {};
+      const rh = au.handle || "";
+      if (rh && rh !== selfHandle && rh.slice(-8) !== ".invalid") {
+        bump(counts, rh);
+        names[rh] = au.displayName || rh;
+      }
+    }
+  }
+  return { counts: counts, names: names };
+}
+
+async function apiGraph2(actorRaw) {
+  const handle = normalizeHandle(actorRaw);
+  if (!handle || handle.length < 4) throw new Error("올바른 블루스카이 아이디를 입력해 주세요.");
+  let profile = null;
+  let feed = [];
+  try {
+    profile = await fetchJson(BS_PUBLIC + "app.bsky.actor.getProfile?actor=" + encodeURIComponent(handle), 6000);
+    feed = await fetchFeed90d(handle, 300);
+  } catch (e) {
+    throw new Error("계정 정보를 불러오지 못했어요.");
+  }
+
+  const c0 = extractReplyPeers(feed, handle);
+  const ci = await fetchIncomingReplyPeers(feed, handle, 16);
+  ci.counts.forEach((cnt, h) => {
+    c0.counts.set(h, (c0.counts.get(h) || 0) + cnt);
+    if (!Object.prototype.hasOwnProperty.call(c0.names, h)) c0.names[h] = ci.names[h] || h;
+  });
+  const ring1Raw = topSorted(c0.counts, 8);
+  const ring1Handles = ring1Raw.map(e => e[0]);
+  const ring1Set = new Set(ring1Handles);
+
+  const peerFeeds = {};
+  if (ring1Handles.length) {
+    await mapLimit(ring1Handles, 8, async h => {
+      try {
+        const fd = await fetchJson(BS_PUBLIC + "app.bsky.feed.getAuthorFeed?actor=" + encodeURIComponent(h) + "&limit=30", 5000);
+        peerFeeds[h] = fd.feed || [];
+      } catch (e) { peerFeeds[h] = []; }
+    });
+  }
+
+  const edges = [];
+  for (const e of ring1Raw) edges.push({ from: handle, to: e[0], count: e[1], deg: 1 });
+
+  const d2Parents = new Map();   /* h2 -> Set of h1 parents */
+  const d2Totals = new Map();
+  const d2Names = {};
+  const rawD2Edges = [];
+  for (const h1 of ring1Handles) {
+    const r = extractReplyPeers(peerFeeds[h1] || [], h1);
+    for (const e of topSorted(r.counts, 6)) {
+      const h2 = e[0], cnt2 = e[1];
+      if (h2 === handle || ring1Set.has(h2)) {
+        /* 1단계끼리 서로 댓글을 주고받으면 점선 교차 연결 */
+        if (ring1Set.has(h2) && h1 < h2) rawD2Edges.push({ from: h1, to: h2, count: cnt2, deg: 1.5 });
+        continue;
+      }
+      if (!d2Parents.has(h2)) d2Parents.set(h2, new Set());
+      d2Parents.get(h2).add(h1);
+      d2Totals.set(h2, (d2Totals.get(h2) || 0) + cnt2);
+      d2Names[h2] = r.names[h2] || h2;
+      rawD2Edges.push({ from: h1, to: h2, count: cnt2, deg: 2 });
+    }
+  }
+
+  /* 공통 허브(2곳 이상 1단계와 연결) 우선, 다음 교류 수 */
+  const rankedD2 = Array.from(d2Parents.keys()).sort((a, b) => {
+    const d = d2Parents.get(b).size - d2Parents.get(a).size;
+    if (d !== 0) return d;
+    return (d2Totals.get(b) || 0) - (d2Totals.get(a) || 0);
+  }).slice(0, 12);
+  const ring2Set = new Set(rankedD2);
+
+  for (const e of rawD2Edges) {
+    if (e.deg === 1.5 || (ring1Set.has(e.from) && ring2Set.has(e.to))) edges.push(e);
+  }
+
+  /* 이름·지역 태그 일괄 조회 */
+  const allHandles = unique([handle].concat(ring1Handles).concat(rankedD2));
+  const tags = {};
+  const dispNames = {};
+  dispNames[handle] = (profile && profile.displayName) || handle;
+  for (let i = 0; i < allHandles.length; i += 25) {
+    const batch = allHandles.slice(i, i + 25);
+    try {
+      const qs = batch.map(x => "actors=" + encodeURIComponent(x)).join("&");
+      const pd = await fetchJson(BS_PUBLIC + "app.bsky.actor.getProfiles?" + qs, 6000);
+      for (const pr of (pd.profiles || [])) {
+        const ph = pr.handle || "";
+        tags[ph] = shortBioTag(pr.description || "");
+        dispNames[ph] = pr.displayName || ph;
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  const ring1 = ring1Raw.map(e => ({
+    handle: e[0],
+    name: Object.prototype.hasOwnProperty.call(dispNames, e[0]) ? dispNames[e[0]] : (c0.names[e[0]] || e[0]),
+    count: e[1],
+    tag: Object.prototype.hasOwnProperty.call(tags, e[0]) ? tags[e[0]] : "미표기"
+  }));
+  const ring2 = rankedD2.map(h => ({
+    handle: h,
+    name: Object.prototype.hasOwnProperty.call(dispNames, h) ? dispNames[h] : (d2Names[h] || h),
+    count: d2Totals.get(h) || 0,
+    shared: d2Parents.get(h).size,
+    parents: Array.from(d2Parents.get(h)).sort(),
+    tag: Object.prototype.hasOwnProperty.call(tags, h) ? tags[h] : "미표기"
+  }));
+  const sharedCount = ring2.filter(x => x.shared >= 2).length;
+
+  return {
+    ok: true,
+    center: { handle: handle, name: dispNames[handle] || handle, tag: tags[handle] || "미표기" },
+    ring1: ring1,
+    ring2: ring2,
+    edges: edges,
+    sharedCount: sharedCount
+  };
+}
+
+/* ===================== API: 궁합 점수 ===================== */
+async function apiCompare(me, target) {
+  const meH = normalizeHandle(me);
+  const tgH = normalizeHandle(target);
+  if (!meH || !tgH) throw new Error("내 계정과 상대 계정 아이디를 모두 입력해 주세요.");
+  lsSet(LS_MY_HANDLE, meH);
+
+  let r1, r2;
+  try {
+    const pair = await Promise.all([fetchProfileAndFeed(meH, 40), fetchProfileAndFeed(tgH, 40)]);
+    r1 = pair[0];
+    r2 = pair[1];
+  } catch (e) {
+    throw new Error("두 계정 중 하나를 찾지 못했어요. 아이디를 다시 확인해 주세요.");
+  }
+
+  const a1 = await analyzeProfileData(r1.profile, r1.feed, false);
+  const a2 = await analyzeProfileData(r2.profile, r2.feed, false);
+
+  /* 궁합 점수 (0~100): 거리 기반 지역 점수 + 만남 가능 조합(나홀로 온라인↔만남형 = 0점!) */
+  const REGION_COORDS = {
+    "서울": [37.5665,126.9780],"경기": [37.4138,127.5183],"인천": [37.4563,126.7052],
+    "강원": [37.8228,128.1555],"대전": [36.3504,127.3845],"세종": [36.4801,127.2890],
+    "충청": [36.6357,127.4917],"충남": [36.5184,126.8000],"충북": [36.8000,127.7000],
+    "대구": [35.8714,128.6014],"경북": [36.4919,128.8889],"부산": [35.1796,129.0756],
+    "울산": [35.5384,129.3114],"경남": [35.4606,128.2132],"광주": [35.1595,126.8526],
+    "전라": [35.7175,127.1530],"전남": [34.8679,126.9910],"전북": [35.7175,127.1530],
+    "제주": [33.4996,126.5312],"천안": [36.8151,127.1139],"청주": [36.6424,127.4890],
+    "구미": [36.1195,128.3446],"포항": [36.0190,129.3435],"창원": [35.2280,128.6811],
+    "수원": [37.2636,127.0286],"용인": [37.2411,127.1776],"일산": [37.6584,126.7700],
+    "부천": [37.5034,126.7660],"분당": [37.3827,127.1189],"안양": [37.3943,126.9568],
+    "전주": [35.8242,127.1480],"순천": [34.9506,127.4872],"김해": [35.2285,128.8894],
+    "진주": [35.1800,128.1076],"원주": [37.3422,127.9202],"강릉": [37.7519,128.8761]
+  };
+  const calcDistKm = (a, b) => {
+    if (!REGION_COORDS[a] || !REGION_COORDS[b]) return null;
+    const [la1, lo1] = REGION_COORDS[a], [la2, lo2] = REGION_COORDS[b];
+    const r = Math.PI / 180, p1 = la1 * r, p2 = la2 * r, dp = (la2 - la1) * r, dl = (lo2 - lo1) * r;
+    const x = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(x));
+  };
+
+  const on1 = !!a1.analysis.isOnlineOnly, on2 = !!a2.analysis.isOnlineOnly;
+  const off1 = !on1 && (a1.analysis.offCount >= 1 || /모임|초대|건오/.test(a1.analysis.purpose));
+  const off2 = !on2 && (a2.analysis.offCount >= 1 || /모임|초대|건오/.test(a2.analysis.purpose));
+  const incompatibleOnlineOff = (on1 && off2) || (on2 && off1);
+
+  let score = 0;
+  const reasons = [];
+  const breakdown = [];
+  const addBd = (label, pts, maxPts, note) => {
+    score += pts;
+    breakdown.push({ label: label, pts: pts, maxPts: maxPts, note: note });
+    if (pts > 0) reasons.push(label + " (" + note + ") +" + pts);
+    else if (pts < 0) reasons.push(label + " (" + note + ") " + pts);
+  };
+
+  /* 1. 지역 (거리 차등: 같은 지역 20 / 인접 15 / 대구-대전 10 / 다소 멂 5 / 대구-서울 2 / 제주 1) */
+  const sharedRegions = unique(a1.analysis.regions.filter(x => a2.analysis.regions.indexOf(x) !== -1)).sort();
+  if (sharedRegions.length) {
+    addBd("지역 (거리)", 20, 20, "같은 지역: " + sharedRegions.join(", "));
+  } else if (a1.analysis.regions.length && a2.analysis.regions.length) {
+    let bestKm = null, bestPair = null;
+    for (const x of a1.analysis.regions) for (const y of a2.analysis.regions) {
+      const km = calcDistKm(x, y);
+      if (km !== null && (bestKm === null || km < bestKm)) { bestKm = km; bestPair = [x, y]; }
+    }
+    if (bestKm === null) addBd("지역 (거리)", 2, 20, a1.analysis.regions.join("/") + " ↔ " + a2.analysis.regions.join("/"));
+    else if (bestKm <= 65) addBd("지역 (거리)", 15, 20, bestPair[0] + "↔" + bestPair[1] + " (약 " + Math.round(bestKm) + "km · 인접)");
+    else if (bestKm <= 145) addBd("지역 (거리)", 10, 20, bestPair[0] + "↔" + bestPair[1] + " (약 " + Math.round(bestKm) + "km · 중거리)");
+    else if (bestKm <= 220) addBd("지역 (거리)", 5, 20, bestPair[0] + "↔" + bestPair[1] + " (약 " + Math.round(bestKm) + "km · 다소 멂)");
+    else if (bestKm <= 320) addBd("지역 (거리)", 2, 20, bestPair[0] + "↔" + bestPair[1] + " (약 " + Math.round(bestKm) + "km · 장거리)");
+    else addBd("지역 (거리)", 1, 20, bestPair[0] + "↔" + bestPair[1] + " (약 " + Math.round(bestKm) + "km · 초장거리)");
+  } else {
+    addBd("지역 (거리)", 0, 20, "한쪽 또는 양쪽 지역 미표기");
+  }
+
+  /* 2. 만남 가능 조합 (만점 25) */
+  const ot1 = a1.analysis.ownerType || "", ot2 = a2.analysis.ownerType || "";
+  const isCpl1 = /부부|커플|부커/.test(ot1), isCpl2 = /부부|커플|부커/.test(ot2);
+  const isSoloM1 = /초대남|솔남/.test(ot1) || (!isCpl1 && (a1.profile.description || "").indexOf("초대남") !== -1);
+  const isSoloM2 = /초대남|솔남/.test(ot2) || (!isCpl2 && (a2.profile.description || "").indexOf("초대남") !== -1);
+  const inv1 = a1.analysis.purpose.indexOf("초대·성인") !== -1 || (a1.analysis.invitePosts >= 1 && !on1);
+  const inv2 = a2.analysis.purpose.indexOf("초대·성인") !== -1 || (a2.analysis.invitePosts >= 1 && !on2);
+  if (incompatibleOnlineOff) addBd("만남 가능 조합", 0, 25, "한쪽은 나홀로·온라인 전용 ↔ 한쪽은 오프 만남형 (만날 일 없음)");
+  else if ((isCpl1 && inv1 && isSoloM2) || (isCpl2 && inv2 && isSoloM1)) addBd("만남 가능 조합", 25, 25, "초대하는 부부·커플 ↔ 초대남·솔남 딱 맞는 조합");
+  else if (isCpl1 && isCpl2 && off1 && off2) addBd("만남 가능 조합", 20, 25, "둘 다 오프 만남형 부부·커플");
+  else if ((isCpl1 && isSoloM2 && off1) || (isCpl2 && isSoloM1 && off2)) addBd("만남 가능 조합", 18, 25, "오프형 부부·커플 ↔ 초대남·솔남 만남 가능");
+  else if (off1 && off2) addBd("만남 가능 조합", 16, 25, "둘 다 오프 만남 성향");
+  else if (on1 && on2) addBd("만남 가능 조합", 12, 25, "둘 다 온라인 활동·사진 소통형");
+  else if (off1 || off2) addBd("만남 가능 조합", 8, 25, "한쪽 오프 성향 확인 · 상대 성향 확인 필요");
+  else addBd("만남 가능 조합", 4, 25, "오프/온라인 성향 단서 부족");
+
+  /* 3. 연령대 (만점 10) */
+  const sharedAges = a1.analysis.ages.filter(x => a2.analysis.ages.indexOf(x) !== -1);
+  if (sharedAges.length) addBd("연령대", 10, 10, "일치: " + sharedAges.join(", "));
+  else if (!a1.analysis.ages.length || !a2.analysis.ages.length) addBd("연령대", 0, 10, "한쪽 또는 양쪽 연령 미표기");
+  else addBd("연령대", 2, 10, a1.analysis.ages.join("/") + " ↔ " + a2.analysis.ages.join("/"));
+
+  /* 4. 성향·BDSM (만점 15) */
+  const b2 = new Set(a2.analysis.bdsmAll);
+  const sharedB = a1.analysis.bdsmAll.filter(x => b2.has(x));
+  if ((a1.analysis.bdsmDetail["주도(Dom)"] && a2.analysis.bdsmDetail["복종(Sub)"]) || (a1.analysis.bdsmDetail["복종(Sub)"] && a2.analysis.bdsmDetail["주도(Dom)"])) addBd("성향(BDSM)", 15, 15, "주도(Dom)↔복종(Sub) 상호 보완");
+  else if (sharedB.length) addBd("성향(BDSM)", 12, 15, "일치: " + sharedB.slice(0, 3).join(", "));
+  else if (!a1.analysis.bdsmAll.length || !a2.analysis.bdsmAll.length) addBd("성향(BDSM)", 0, 15, "명시된 성향 키워드 부족");
+  else addBd("성향(BDSM)", 0, 15, "공통 성향 키워드 없음");
+
+  /* 5. 모임·플레이 스타일 (만점 10) */
+  const sharedStyles = a1.analysis.meetingStyles.filter(x => a2.analysis.meetingStyles.indexOf(x) !== -1).slice(0, 3);
+  if (incompatibleOnlineOff) addBd("모임·플레이 스타일", 0, 10, "온라인 전용 ↔ 오프 만남형 조합 (0점)");
+  else if (sharedStyles.length) addBd("모임·플레이 스타일", 10, 10, "일치: " + sharedStyles.join(", "));
+  else if (on1 && on2) addBd("모임·플레이 스타일", 8, 10, "둘 다 온라인 활동·사진 공유형");
+  else addBd("모임·플레이 스타일", 0, 10, "겹치는 모임 스타일 없음");
+
+  /* 6. 만남 목적 (만점 10) */
+  const pCat = (purp) => {
+    if (purp.indexOf("온라인 전용") !== -1 || purp.indexOf("온라인·사진") !== -1) return "online";
+    if (purp.indexOf("건오") !== -1) return "geono";
+    if (purp.indexOf("초대·성인") !== -1 || purp.indexOf("성인 모임") !== -1) return "adult";
+    if (purp.indexOf("친목") !== -1) return "social";
+    return "unknown";
+  };
+  const pc1 = pCat(a1.analysis.purpose), pc2 = pCat(a2.analysis.purpose);
+  if (incompatibleOnlineOff) addBd("만남 목적", 0, 10, "오프 만남 목적 ↔ 온라인 전용 (0점)");
+  else if (pc1 === pc2 && pc1 !== "unknown") {
+    const labelMap = { online: "둘 다 온라인·사진 소통 중심", geono: "둘 다 건오(건전 오프) 성향", adult: "둘 다 성인 모임·교류 중심", social: "둘 다 친목·소통 중시" };
+    addBd("만남 목적", 10, 10, labelMap[pc1]);
+  } else if ((pc1 === "geono" && pc2 === "adult") || (pc1 === "adult" && pc2 === "geono")) addBd("만남 목적", 4, 10, "둘 다 오프 성향 (건오 ↔ 성인 모임)");
+  else addBd("만남 목적", 0, 10, a1.analysis.purpose.replace(" (추정)", "") + " ↔ " + a2.analysis.purpose.replace(" (추정)", ""));
+
+  /* 7. 공통 교류 지인 (만점 10) */
+  const h2set = new Set(a2.analysis.replyHandles);
+  const mutual = a1.analysis.replyHandles.filter(h => h2set.has(h));
+  if (mutual.length) addBd("공통 교류 지인", Math.min(10, mutual.length * 3), 10, mutual.length + "곳과 함께 댓글 교류");
+  else addBd("공통 교류 지인", 0, 10, "겹치는 댓글 교류 지인 없음");
+
+  if (a2.analysis.warnings.length) addBd("공개 활동 참고", -5, 0, "상대 계정 참고 배지 " + a2.analysis.warnings.length + "건");
+
+  score = incompatibleOnlineOff ? 0 : Math.max(0, Math.min(99, score));
+
+  const mutualAccounts = [];
+  if (mutual.length) {
+    const mList = mutual.slice(0, 10);
+    const nameMap = {};
+    try {
+      const qs = mList.map(h => "actors=" + encodeURIComponent(h)).join("&");
+      const mp = await fetchJson(BS_PUBLIC + "app.bsky.actor.getProfiles?" + qs, 5000);
+      for (const pr of (mp.profiles || [])) nameMap[pr.handle] = pr.displayName || pr.handle;
+    } catch (e) { /* ignore */ }
+    for (const h of mList) mutualAccounts.push({ handle: h, name: nameMap[h] || h });
+  }
+
+  return {
+    ok: true,
+    score: score,
+    baseScore: 0,
+    breakdown: breakdown,
+    reasons: reasons,
+    mutualHandles: mutual.slice(0, 10),
+    mutualAccounts: mutualAccounts,
+    me: a1,
+    target: a2
+  };
+}
+
+/* ===================== API: 지역·키워드 글 검색 ===================== */
+function dedupeSearchPosts(posts, dropSpam, onePerAuthor) {
+  /* 자동 도배 봇 판별: 같은 글 2회 이상 반복, 또는 한 배치에 4건 이상 작성 */
+  const fpCounts = new Map();
+  const authorCounts = new Map();
+  for (const p of posts) {
+    const author = p.author || {};
+    const rec = p.record || {};
+    const h = (author.handle || "").toLowerCase();
+    const txt = (rec.text || "").replace(/\s+/g, "");
+    if (!h) continue;
+    bump(authorCounts, h);
+    bump(fpCounts, h + "\u0000" + txt.slice(0, 40));
+  }
+  const spamHandles = new Set();
+  fpCounts.forEach((cnt, key) => {
+    if (cnt >= 2) spamHandles.add(key.split("\u0000")[0]);
+  });
+  authorCounts.forEach((cnt, h) => { if (cnt >= 4) spamHandles.add(h); });
+
+  const seenFp = new Set();
+  const seenAuthor = new Set();
+  const out = [];
+  let filteredSpam = 0;
+  for (const p of posts) {
+    const author = p.author || {};
+    const rec = p.record || {};
+    const h = author.handle || "";
+    const hl = h.toLowerCase();
+    const txt = (rec.text || "").trim();
+    if (!h || !txt) continue;
+    const isSpamBot = spamHandles.has(hl) || SPAM_RE.test(txt);
+    const isPromo = isSpamBot || PROMO_WORDS.some(w => txt.toLowerCase().indexOf(w.toLowerCase()) !== -1);
+    if (dropSpam && isSpamBot) { filteredSpam++; continue; }
+    const fp = hl + "\u0000" + txt.replace(/\s+/g, "").slice(0, 40);
+    if (seenFp.has(fp)) { filteredSpam++; continue; }
+    seenFp.add(fp);
+    if (onePerAuthor && seenAuthor.has(hl)) continue;
+    seenAuthor.add(hl);
+    const rkey = (p.uri || "").split("/").pop();
+    const isPlan = VISIT_PLAN_RE.test(txt);
+    out.push({
+      handle: h,
+      name: author.displayName || h,
+      date: (rec.createdAt || "").slice(0, 10),
+      text: txt.slice(0, 240),
+      likes: p.likeCount || 0,
+      replies: p.replyCount || 0,
+      isPlan: isPlan,
+      isPromo: isPromo,
+      url: "https://bsky.app/profile/" + h + "/post/" + rkey
+    });
+  }
+  return { posts: out, filteredSpam: filteredSpam };
+}
+
+async function apiSearchPosts(regionRaw, qRaw) {
+  const region = String(regionRaw == null ? "" : regionRaw).trim();
+  const kw = String((qRaw && String(qRaw).length) ? qRaw : "모임").trim();
+  const query = (region && region !== "전체") ? (region + " " + kw).trim() : kw;
+
+  const rawPosts = [];
+  let hitsTotal = 0;
+  let cursor = null;
+  try {
+    for (let page = 0; page < 3; page++) {
+      let url = BS_API + "app.bsky.feed.searchPosts?q=" + encodeURIComponent(query) + "&limit=100&sort=latest";
+      if (cursor) url += "&cursor=" + encodeURIComponent(cursor);
+      const data = await fetchJson(url, 8000);
+      if (!hitsTotal) hitsTotal = data.hitsTotal || 0;
+      const batch = data.posts || [];
+      if (!batch.length) break;
+      for (const b of batch) rawPosts.push(b);
+      cursor = data.cursor;
+      const cleanSoFar = dedupeSearchPosts(rawPosts, true, true);
+      if (cleanSoFar.posts.length >= 18 || !cursor) break;
+    }
+  } catch (e) {
+    if (!rawPosts.length) throw new Error("블루스카이 검색 호출에 실패했어요.");
+  }
+
+  const deduped = dedupeSearchPosts(rawPosts, true, true);
+  let posts = deduped.posts;
+  const filteredSpam = deduped.filteredSpam;
+
+  const isMassageMode = ["마사지", "건오", "아로마", "스웨디시", "테라피"].some(w => kw.indexOf(w) !== -1);
+  const isInviteMaleMode = ["초대남", "초대", "솔남"].some(w => kw.indexOf(w) !== -1);
+  const inviteMode = isMassageMode || isInviteMaleMode;
+
+  let topPosts;
+  if (inviteMode) {
+    /* 초대남·마사지 모드: 소개글/닉네임 직접 검색(searchActors) + 글 작성자 합치기 */
+    const actorCandidates = [];
+    const seenH = new Set();
+    const actorQueries = [query];
+    if (region && region !== "전체") actorQueries.push(kw);
+    for (const aq of actorQueries.slice(0, 1)) {
+      try {
+        const ad = await fetchJson(BS_PUBLIC + "app.bsky.actor.searchActors?q=" + encodeURIComponent(aq) + "&limit=40", 6000);
+        for (const a of (ad.actors || [])) {
+          const ah = a.handle || "";
+          if (!ah || seenH.has(ah.toLowerCase())) continue;
+          seenH.add(ah.toLowerCase());
+          actorCandidates.push({
+            handle: ah,
+            name: a.displayName || ah,
+            date: (a.createdAt || "").slice(0, 10),
+            text: (a.description || "(소개글 없음)").slice(0, 240),
+            likes: 0,
+            replies: 0,
+            isPlan: false,
+            isPromo: false,
+            url: "https://bsky.app/profile/" + ah
+          });
+        }
+      } catch (e) { /* ignore */ }
+    }
+    for (const p of posts) {
+      const hl = p.handle.toLowerCase();
+      if (!seenH.has(hl)) { seenH.add(hl); actorCandidates.push(p); }
+    }
+    topPosts = actorCandidates.slice(0, 30);
+  } else {
+    topPosts = posts.slice(0, 25);
+  }
+
+  if (topPosts.length) {
+    const handles = topPosts.map(p => p.handle);
+    const profMap = {};
+    try {
+      for (let i = 0; i < handles.length; i += 25) {
+        const chunk = handles.slice(i, i + 25);
+        const qs = chunk.map(h => "actors=" + encodeURIComponent(h)).join("&");
+        const pd = await fetchJson(BS_PUBLIC + "app.bsky.actor.getProfiles?" + qs, 6000);
+        for (const pr of (pd.profiles || [])) profMap[pr.handle] = pr;
+      }
+    } catch (e) { /* ignore */ }
+
+    const kept = [];
+    for (const p of topPosts) {
+      const pr = profMap[p.handle] || {};
+      const fc = pr.followersCount || 0;
+      const fg = pr.followsCount || 0;
+      const pc = (pr.postsCount === undefined || pr.postsCount === null) ? null : pr.postsCount;
+      const bioRaw = pr.description || "";
+      const dispRaw = pr.displayName || "";
+      const bio = bioRaw + " " + dispRaw;
+      p.followers = fc;
+      p.follows = fg;
+      p.postsCount = pc === null ? 0 : pc;
+      p.isCoupleAuthor = /부부|커플|부커|찐부부|와이프|마눌/.test(bio);
+      p.bioInviteMale = /초대남|솔남|싱글남|관전남|오프남|초남/.test(bio) && !p.isCoupleAuthor;
+      p.bioMassage = /마사지|건오|아로마|테라피|관리사|스웨디시|마사지사/.test(bio) && !p.isCoupleAuthor;
+
+      if (isInviteMaleMode) {
+        /* 부부·커플 계정과 소개글이 맞지 않는 해시태그 글은 제외 */
+        if (p.isCoupleAuthor || !p.bioInviteMale) continue;
+        p.roleBadge = "소개글: 초대남";
+        p.bioMatch = true;
+      } else if (isMassageMode) {
+        if (p.isCoupleAuthor || !p.bioMassage) continue;
+        p.roleBadge = "소개글: 마사지";
+        p.bioMatch = true;
+      } else {
+        p.roleBadge = "";
+        p.bioMatch = false;
+      }
+
+      p.couplePeers = 0;
+      p.trustLabel = "";
+      p.trustScore = 0;
+      const cautions = [];
+      let daysOld = 999;
+      if (pr.createdAt) {
+        const dt = new Date(pr.createdAt);
+        if (!isNaN(dt.getTime())) daysOld = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+      }
+      p.daysOld = daysOld;
+      if (daysOld < 30) cautions.push("신규 " + daysOld + "일");
+      else if (daysOld < 90) cautions.push("가입 " + Math.max(1, Math.floor(daysOld / 30)) + "개월");
+      if (pc !== null && pc === 0) cautions.push("피드 없음");
+      else if (pc !== null && pc <= 3) cautions.push("피드 " + pc + "건");
+      if (fg > fc && fg >= 10) cautions.push("팔로잉>팔로워(" + fg + "/" + fc + ")");
+      p.cautionLabel = cautions.join(" · ");
+      p.isNewOrEmpty = (daysOld < 30) || (pc !== null && pc <= 3);
+      if (inviteMode && bioRaw && (p.likes || 0) === 0 && (p.replies || 0) === 0) p.text = bioRaw.slice(0, 240);
+      kept.push(p);
+    }
+
+    topPosts = kept;
+    posts = kept;
+
+    /* 초대남·마사지 모드: 최근 공개 답글 대상 중 부부·커플 교류 수 확인 (최대 10명) */
+    if (inviteMode) {
+      const cand = topPosts.slice(0, 10);
+      const counts = await mapLimit(cand, 5, async postItem => {
+        const h = postItem.handle;
+        let fd;
+        try {
+          fd = await fetchJson(BS_PUBLIC + "app.bsky.feed.getAuthorFeed?actor=" + encodeURIComponent(h) + "&limit=25", 5000);
+        } catch (e) { return 0; }
+        const targets = [];
+        for (const item of (fd.feed || [])) {
+          const rep = item.reply || {};
+          const par = ((rep.parent || {}).author) || {};
+          const ph = par.handle;
+          if (ph && ph !== h) targets.push(ph);
+        }
+        if (!targets.length) return 0;
+        const uniqTargets = unique(targets).slice(0, 15);
+        try {
+          const qs = uniqTargets.map(x => "actors=" + encodeURIComponent(x)).join("&");
+          const tpd = await fetchJson(BS_PUBLIC + "app.bsky.actor.getProfiles?" + qs, 5000);
+          return (tpd.profiles || []).filter(pr => /부부|커플|부커|찐부부/.test((pr.displayName || "") + " " + (pr.description || ""))).length;
+        } catch (e) { return 0; }
+      });
+      for (let i = 0; i < cand.length; i++) cand[i].couplePeers = counts[i] || 0;
+    }
+
+    for (const p of topPosts) {
+      let sc = 0;
+      const fc = p.followers || 0;
+      const cp = p.couplePeers || 0;
+      const eng = (p.likes || 0) + (p.replies || 0) * 2;
+      if (fc >= 300) sc += 3; else if (fc >= 100) sc += 2; else if (fc >= 40) sc += 1;
+      if (cp >= 3) sc += 4; else if (cp >= 1) sc += 2;
+      if (eng >= 10) sc += 2; else if (eng >= 3) sc += 1;
+      if (p.isNewOrEmpty) sc -= 2;
+      p.trustScore = sc;
+      if (inviteMode && (cp >= 2 || (cp >= 1 && fc >= 100) || (fc >= 300 && eng >= 5))) p.trustLabel = "부부교류·인기";
+      else if (cp >= 1) p.trustLabel = "부부교류 " + cp;
+      else if (fc >= 150) p.trustLabel = "팔로워 활발";
+      else p.trustLabel = "";
+    }
+  }
+
+  if (inviteMode) {
+    posts.sort((a, b) =>
+      (Number(a.isPromo) - Number(b.isPromo)) ||
+      (Number(!a.bioMatch) - Number(!b.bioMatch)) ||
+      ((b.trustScore || 0) - (a.trustScore || 0)) ||
+      ((b.followers || 0) - (a.followers || 0)) ||
+      (Number(!a.isPlan) - Number(!b.isPlan))
+    );
+  } else {
+    posts.sort((a, b) =>
+      (Number(a.isPromo) - Number(b.isPromo)) ||
+      (Number(!a.isPlan) - Number(!b.isPlan)) ||
+      ((b.trustScore || 0) - (a.trustScore || 0))
+    );
+  }
+
+  return {
+    ok: true,
+    query: query,
+    hitsTotal: hitsTotal || posts.length,
+    filteredSpam: filteredSpam,
+    inviteMode: inviteMode,
+    posts: posts.slice(0, 25)
+  };
+}
+
+/* ===================== API: 자동완성 ===================== */
+async function apiTypeahead(qRaw) {
+  const q = String(qRaw == null ? "" : qRaw).trim().replace(/^@+/, "");
+  if (!q) return [];
+  try {
+    const data = await fetchJson(BS_PUBLIC + "app.bsky.actor.searchActorsTypeahead?q=" + encodeURIComponent(q) + "&limit=8", 5000);
+    return (data.actors || []).filter(a => a.handle).map(a => ({ handle: a.handle, displayName: a.displayName || a.handle }));
+  } catch (e) { return []; }
+}
+
+/* ===================== API: 관클 인기도 · 상세 ===================== */
+async function apiClubs() {
+  const clubList = allClubList();
+  const results = await mapLimit(clubList, 4, async c => {
+    const sq = c.query || (c.name + " 관클");
+    let cnt = 0;
+    try {
+      const d = await fetchJson(BS_API + "app.bsky.feed.searchPosts?q=" + encodeURIComponent(sq) + "&limit=1", 5000);
+      cnt = d.hitsTotal || 0;
+    } catch (e) { cnt = 0; }
+    return { name: c.name, region: c.region, hits: cnt };
+  });
+  results.sort((a, b) => b.hits - a.hits);
+  return { ok: true, clubs: results };
+}
+
+async function apiClubDetail(nameRaw, regionRaw) {
+  const name = String(nameRaw == null ? "" : nameRaw).trim();
+  const region = String(regionRaw == null ? "" : regionRaw).trim();
+  if (!name) throw new Error("관클 이름을 입력해 주세요.");
+  let seed = null;
+  for (const c of SEED_CLUBS) if (c.name === name) seed = c;
+  if (!seed) addCustomClub(name, region || "직접추가");
+
+  const q = seed ? (seed.query || (name + " 관클")) : (name + " 관클");
+  let data;
+  try {
+    data = await fetchJson(BS_API + "app.bsky.feed.searchPosts?q=" + encodeURIComponent(q) + "&limit=35&sort=latest", 8000);
+  } catch (e) {
+    throw new Error("관클 검색 실패");
+  }
+
+  const deduped = dedupeSearchPosts(data.posts || [], true, false);
+  const posts = deduped.posts;
+  const reviews = posts.filter(p => !p.isPromo).slice(0, 15);
+
+  /* 인기 멤버: 홍보 계정 제외, 반응(좋아요·댓글)·언급 기준 */
+  const mem = new Map();
+  for (const p of posts) {
+    if (p.isPromo) continue;
+    let cur = mem.get(p.handle);
+    if (!cur) {
+      cur = { handle: p.handle, name: p.name, mentions: 0, likes: 0, replies: 0 };
+      mem.set(p.handle, cur);
+    }
+    cur.mentions += 1;
+    cur.likes += p.likes;
+    cur.replies += p.replies;
+  }
+  const popMembers = Array.from(mem.values())
+    .map(v => ({ handle: v.handle, name: v.name, mentions: v.mentions, likes: v.likes, replies: v.replies, score: v.mentions * 5 + v.likes + v.replies * 2 }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6);
+
+  return {
+    ok: true,
+    name: name,
+    hitsTotal: data.hitsTotal || posts.length,
+    popularMembers: popMembers,
+    posts: reviews,
+    clubs: allClubList()
+  };
+}
+
+/* ===================== 화면 상태 ===================== */
+const state = {
+  history: getHistory(),
+  myHandle: lsGet(LS_MY_HANDLE, ""),
+  clubs: allClubList(),
+  graphDeg: 2,
+  graph2Cache: {},
+  profileCache: {}
+};
+if (typeof state.myHandle !== "string") state.myHandle = "";
+
+function showErr(msg) {
+  const e = $("#err");
+  if (!msg) { e.classList.add("hidden"); return; }
+  e.textContent = msg;
+  e.classList.remove("hidden");
+}
+
+function switchTab(name) {
+  showErr("");
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === name));
+  ["profile", "compare", "clubs"].forEach(k => $("#tab-" + k).classList.toggle("hidden", k !== name));
+}
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+
+function jumpAnalyze(handle, fromSurf) {
+  switchTab("profile");
+  $("#actor").value = "@" + handle;
+  runProfile(handle, !!fromSurf);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ===================== 관계도(1단계 · 2단계 거미줄) ===================== */
+function buildRelGraph(centerName, peers) {
+  if (!peers || !peers.length) return '<div class="sub">공개 댓글 교류 기록이 아직 없어요.</div>';
+  const list = peers.slice(0, 8);
+  const cx = 170, cy = 140, R = 100;
+  const maxC = Math.max(1, ...list.map(x => Number(x.count) || 1));
+  const short = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; };
+  let edges = "", nodes = "";
+  list.forEach((r, i) => {
+    const ang = (-Math.PI / 2) + (i * 2 * Math.PI / list.length);
+    const x = cx + Math.cos(ang) * R;
+    const y = cy + Math.sin(ang) * R;
+    const cnt = Number(r.count) || 1;
+    const sw = (1.5 + (cnt / maxC) * 4.0).toFixed(1);
+    const mx = ((cx + x) / 2).toFixed(1);
+    const my = ((cy + y) / 2).toFixed(1);
+    const isCpl = /부부|커플|부커/.test(String(r.tag || ""));
+    const fill = isCpl ? "var(--accent)" : "var(--key)";
+    edges += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + (isCpl ? "var(--accent)" : "var(--faint)") + '" stroke-width="' + sw + '" stroke-opacity="0.65"/>';
+    edges += '<rect x="' + (mx - 10).toFixed(1) + '" y="' + (my - 8).toFixed(1) + '" width="20" height="16" rx="8" fill="var(--card)" stroke="var(--faint)" stroke-width="0.6"/>';
+    edges += '<text x="' + mx + '" y="' + (Number(my) + 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">' + cnt + '</text>';
+    nodes += '<g class="g-node" data-go="' + esc(r.handle) + '" data-surf="1">'
+      + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="22" fill="' + fill + '" fill-opacity="0.14" stroke="' + fill + '" stroke-width="1.6"/>'
+      + '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">' + esc(short(r.name, 5)) + '</text>'
+      + '<text x="' + x.toFixed(1) + '" y="' + (y + 34).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="var(--quiet)">' + esc(short(r.tag || "", 7)) + '</text>'
+      + '</g>';
+  });
+  const centerNode = '<g>'
+    + '<circle cx="' + cx + '" cy="' + cy + '" r="30" fill="var(--accent)"/>'
+    + '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">' + esc(short(centerName, 5)) + '</text>'
+    + '</g>';
+  return '<div class="graph-wrap"><svg class="graph-svg" viewBox="0 0 340 284" role="img" aria-label="1단계 교류 관계도">' + edges + nodes + centerNode + '</svg></div>';
+}
+
+function buildRelGraph2(data) {
+  const ring1 = (data && data.ring1) || [];
+  const ring2 = (data && data.ring2) || [];
+  const edgeList = (data && data.edges) || [];
+  if (!ring1.length) return '<div class="sub">공개 댓글 교류 기록이 아직 없어요.</div>';
+  const cx = 180, cy = 178, R1 = 76, R2 = 140;
+  const short = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; };
+  const pos = {};
+  const ang1 = {};
+  pos[data.center.handle] = { x: cx, y: cy };
+
+  ring1.forEach((r, i) => {
+    const a = (-Math.PI / 2) + (i * 2 * Math.PI / ring1.length);
+    ang1[r.handle] = a;
+    pos[r.handle] = { x: cx + Math.cos(a) * R1, y: cy + Math.sin(a) * R1 };
+  });
+
+  /* 2단계 노드는 연결된 1단계들의 평균 각도 순으로 배치해 거미줄이 꼬이지 않게 */
+  const r2Sorted = ring2.map(n => {
+    const ps = (n.parents || []).filter(p => ang1[p] !== undefined);
+    let sx = 0, sy = 0;
+    ps.forEach(p => { sx += Math.cos(ang1[p]); sy += Math.sin(ang1[p]); });
+    const mean = ps.length ? Math.atan2(sy, sx) : 0;
+    return Object.assign({}, n, { _ang: mean });
+  }).sort((a, b) => a._ang - b._ang);
+
+  r2Sorted.forEach((r, i) => {
+    const a = (-Math.PI / 2) + (i * 2 * Math.PI / Math.max(1, r2Sorted.length));
+    pos[r.handle] = { x: cx + Math.cos(a) * R2, y: cy + Math.sin(a) * R2 };
+  });
+
+  let edges = "";
+  edgeList.forEach(e => {
+    const p1 = pos[e.from], p2 = pos[e.to];
+    if (!p1 || !p2) return;
+    if (e.deg === 1) {
+      const sw = Math.min(3.8, 1.3 + (Number(e.count) || 1) * 0.25).toFixed(1);
+      edges += '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="var(--accent)" stroke-width="' + sw + '" stroke-opacity="0.72"/>';
+    } else if (e.deg === 1.5) {
+      edges += '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.48"/>';
+    } else {
+      let targetR2 = null;
+      for (const x of ring2) if (x.handle === e.to) { targetR2 = x; break; }
+      const isHub = targetR2 && targetR2.shared >= 2;
+      edges += '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="' + (isHub ? "#D97706" : "var(--faint)") + '" stroke-width="' + (isHub ? "1.6" : "1.0") + '" stroke-opacity="' + (isHub ? "0.78" : "0.52") + '"/>';
+    }
+  });
+
+  let nodes = "";
+  r2Sorted.forEach(r => {
+    const p = pos[r.handle];
+    const isHub = (r.shared || 0) >= 2;
+    const rad = isHub ? 17 : 14;
+    const stroke = isHub ? "#D97706" : "var(--key)";
+    const fill = isHub ? "#F59E0B" : "var(--key)";
+    nodes += '<g class="g-node" data-go="' + esc(r.handle) + '" data-surf="1">'
+      + '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rad + '" fill="' + fill + '" fill-opacity="' + (isHub ? "0.22" : "0.10") + '" stroke="' + stroke + '" stroke-width="' + (isHub ? "2.0" : "1.2") + '"/>'
+      + '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="' + (isHub ? "9.5" : "8.5") + '" font-weight="' + (isHub ? "800" : "600") + '" fill="var(--text)">' + esc(short(r.name, 4)) + '</text>';
+    if (isHub) {
+      nodes += '<circle cx="' + (p.x + rad - 3).toFixed(1) + '" cy="' + (p.y - rad + 3).toFixed(1) + '" r="7" fill="#D97706"/>'
+        + '<text x="' + (p.x + rad - 3).toFixed(1) + '" y="' + (p.y - rad + 6).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">×' + r.shared + '</text>';
+    }
+    nodes += '</g>';
+  });
+
+  ring1.forEach(r => {
+    const p = pos[r.handle];
+    const isCpl = /부부|커플|부커/.test(String(r.tag || ""));
+    const fill = isCpl ? "var(--accent)" : "var(--key)";
+    nodes += '<g class="g-node" data-go="' + esc(r.handle) + '" data-surf="1">'
+      + '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="20" fill="' + fill + '" fill-opacity="0.18" stroke="' + fill + '" stroke-width="1.8"/>'
+      + '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">' + esc(short(r.name, 4)) + '</text>'
+      + '</g>';
+  });
+
+  const centerNode = '<g>'
+    + '<circle cx="' + cx + '" cy="' + cy + '" r="26" fill="var(--accent)"/>'
+    + '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">' + esc(short(data.center.name, 5)) + '</text>'
+    + '</g>';
+
+  const guide = '<circle cx="' + cx + '" cy="' + cy + '" r="' + R1 + '" fill="none" stroke="var(--faint)" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.45"/>'
+    + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R2 + '" fill="none" stroke="var(--faint)" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.45"/>';
+  const legend = '<div class="sub" style="display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin:4px 0 8px">'
+    + '<span><strong style="color:var(--accent)">●</strong> 중심·1단계 (' + ring1.length + ')</span>'
+    + '<span><strong style="color:var(--key)">●</strong> 2단계 (' + r2Sorted.length + ')</span>'
+    + '<span><strong style="color:#D97706">●</strong> 겹치는 지인 (' + (data.sharedCount || 0) + ')</span>'
+    + '</div>';
+  return legend + '<div class="graph-wrap"><svg class="graph-svg" viewBox="0 0 360 356" role="img" aria-label="2단계 거미줄 교류 관계도">' + guide + edges + nodes + centerNode + '</svg></div>';
+}
+
+function bindGraphClicks(root) {
+  if (!root) return;
+  root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => jumpAnalyze(b.getAttribute("data-go"), b.getAttribute("data-surf") === "1"));
+}
+
+async function renderGraphPanel(handle, centerName, topReplies) {
+  const box = $("#rel-graph-box");
+  if (!box) return;
+  if (state.graphDeg === 1) {
+    box.innerHTML = buildRelGraph(centerName, topReplies);
+    bindGraphClicks(box);
+    return;
+  }
+  const cached = state.graph2Cache[handle];
+  if (cached) {
+    box.innerHTML = buildRelGraph2(cached);
+    bindGraphClicks(box);
+    return;
+  }
+  /* 2단계는 시간이 걸리므로 1단계를 먼저 빠르게 보여 주고 채움 */
+  box.innerHTML = '<div class="sub" style="margin-bottom:6px">2단계 거미줄을 펼치는 중... (약 1~2초)</div>' + buildRelGraph(centerName, topReplies);
+  bindGraphClicks(box);
+  try {
+    const d = await apiGraph2(handle);
+    if (!d || !d.ok) throw new Error((d && d.error) || "2단계 조회 실패");
+    state.graph2Cache[handle] = d;
+    if (state.graphDeg === 2 && $("#rel-graph-box") === box) {
+      box.innerHTML = buildRelGraph2(d);
+      bindGraphClicks(box);
+    }
+  } catch (e) {
+    if ($("#rel-graph-box") === box) {
+      box.innerHTML = '<div class="sub" style="margin-bottom:6px">2단계 조회에 실패해 1단계만 보여 드려요.</div>' + buildRelGraph(centerName, topReplies);
+      bindGraphClicks(box);
+    }
+  }
+}
+
+/* ===================== 화면 렌더 ===================== */
+function daysAgo(iso) {
+  if (!iso) return "";
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  if (d <= 0) return "오늘";
+  if (d === 1) return "어제";
+  return d + "일 전";
+}
+
+function renderClubChips(ranked) {
+  const list = ranked || state.clubs;
+  $("#club-chips").innerHTML = list.map(c =>
+    '<button type="button" class="chip" data-club="' + esc(c.name) + '">' + esc(c.name) + ' <span class="sub">' + esc(c.region) + (c.hits != null ? " · " + c.hits : "") + '</span></button>'
+  ).join("");
+  $("#club-chips").querySelectorAll("[data-club]").forEach(b => b.onclick = () => runClubDetail(b.dataset.club));
+}
+
+function renderProfile(data) {
+  const p = data.profile, a = data.analysis;
+  const actClsRaw = String(a.activityStatus || "");
+  const actInfo = actClsRaw.includes("활발") ? { label: "활동 중", cls: "act-on" }
+    : actClsRaw.includes("보통") ? { label: "보통", cls: "act-mid" }
+    : actClsRaw.includes("뜸함") ? { label: "뜸함", cls: "act-low" }
+    : { label: "휴면", cls: "act-off" };
+  const active = a.latestIso ? (a.latestIso.slice(0, 10) + " (" + daysAgo(a.latestIso) + ")") : "최근 글 없음";
+  const summary = [
+    "@" + p.handle + " (" + p.displayName + ") · " + a.ownerType,
+    "가입: " + p.createdAt + " (" + p.tenure + ")",
+    "지역: " + (a.regions.join(", ") || "미표기") + " | 연령: " + (a.ages.join(", ") || "미표기"),
+    "활동유형: " + a.activityType + " | 상태: " + (a.activityStatus || "-") + " (" + (a.activityStatusNote || "-") + ") | 목적: " + a.purpose,
+    "BDSM: " + a.bdsmSummary,
+    "답장속도(공개): " + a.avgReplySpeed + " | 활동이력: " + a.noshowLevel,
+    "DM: " + a.dmText + " | 최근: " + active
+  ].join("\n");
+
+  const el = $("#res-profile");
+  el.classList.remove("hidden");
+  el.innerHTML = `
+    <div class="card">
+      <div class="p-head">
+        <div class="mono-av">${esc((p.displayName || "?").charAt(0).toUpperCase())}</div>
+        <div style="min-width:0;flex:1">
+          <h2 class="p-name">${esc(p.displayName)}</h2>
+          <div class="p-handle"><a href="${esc(p.url)}" target="_blank" rel="noopener">@${esc(p.handle)} ↗</a> · 가입 ${esc(p.createdAt)} (${esc(p.tenure)})</div>
+        </div>
+      </div>
+      <div class="p-hero-badges">
+        <span class="p-badge type">${esc(a.ownerType)}</span>
+        ${a.popularityBadge ? `<span class="p-badge">${esc(a.popularityBadge)}</span>` : ""}
+        <span class="p-badge ${actInfo.cls}">${esc(actInfo.label)}</span>
+        <span class="p-badge soft">${esc(a.activityShort || a.activityType)}</span>
+      </div>
+      ${a.warnings.length ? `<div class="tags" style="margin-top:8px">${a.warnings.map(w => `<span class="tag neutral">참고: ${esc(w)}</span>`).join("")}</div>` : ""}
+      <div class="glance">
+        <div class="glance-box"><div class="gk">지역 · 연령</div><div class="gv">${esc([a.regions.join("/") || "지역 미표기", a.ages.join("/") || "연령 미표기"].join(" · "))}</div></div>
+        <div class="glance-box"><div class="gk">신체 · DM</div><div class="gv">${esc([a.specs.join("/") || "스펙 미표기", a.dmText].join(" · "))}</div></div>
+        <div class="glance-box"><div class="gk">만남 목적</div><div class="gv">${esc(a.purpose)}</div></div>
+        <div class="glance-box ${actInfo.cls}"><div class="gk">활동 상태</div><div class="gv">${esc(actInfo.label)}</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>${Number(p.followersCount).toLocaleString()}</strong><span>팔로워</span></div>
+        <div class="stat"><strong>${Number(p.followsCount).toLocaleString()}</strong><span>팔로잉</span></div>
+        <div class="stat"><strong>${Number(p.postsCount).toLocaleString()}</strong><span>게시물</span></div>
+        <div class="stat"><strong>${a.adultCount}</strong><span>19+ 라벨</span></div>
+      </div>
+      <div class="bio">${esc(p.description || "(자기소개글 없음)")}</div>
+      ${a.pinnedPost ? `<div class="bio" style="margin-top:8px;border:1px dashed var(--accent)"><div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">📌 고정 글 (상세 소개 참고) · ${esc(a.pinnedPost.date)}${a.pinnedPost.hasImage ? ` · 사진 ${a.pinnedPost.imageCount}장` : ""}${a.pinnedPost.url ? ` · <a href="${esc(a.pinnedPost.url)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">고정 글 보기 ↗</a>` : ""}</div>${esc(a.pinnedPost.text || "(이미지 전용 고정 글)")}${a.pinnedPost.imgAlts && a.pinnedPost.imgAlts.length ? `<div class="sub" style="margin-top:4px;font-size:11.5px">사진 설명: ${esc(a.pinnedPost.imgAlts.join(" / "))}</div>` : ""}</div>` : ""}
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>활동 · 선호 · 인상 (추정)</span><button type="button" class="btn-soft" id="btn-toggle-sum">복사 텍스트</button></div>
+      <div class="bio hidden" id="sum-box" style="margin:0 0 10px">${esc(summary)}</div>
+      <div style="margin:4px 0 12px">
+        <div class="sub" style="margin-bottom:5px;font-weight:700">활동 유형</div>
+        <div class="tags"><span class="tag ok">${esc(a.activityShort || a.activityType)}</span><span class="tag neutral">${esc(a.activityType)}</span></div>
+      </div>
+      <div style="margin:10px 0 12px">
+        <div class="sub" style="margin-bottom:5px;font-weight:700">선호 유형 (부정 표현 제외)</div>
+        <div class="tags">${(a.prefTags && a.prefTags.length) ? a.prefTags.map(t => `<span class="tag ok">${esc(t)}</span>`).join("") : `<span class="tag neutral">명시된 선호 키워드 없음</span>`}</div>
+      </div>
+      <div style="margin:0 0 12px">
+        <div class="sub" style="margin-bottom:5px;font-weight:700">남들이 본 인상 (추정 · 댓글 ${(a.otherImpressions && a.otherImpressions.replyCount) || 0}개 기준)</div>
+        <div class="tags">${(a.otherImpressions && a.otherImpressions.items && a.otherImpressions.items.length) ? a.otherImpressions.items.map(it => `<span class="tag neutral">${esc(it.label)} <strong>${it.count}회</strong>${it.samples && it.samples.length ? ` <span class="sub">(${esc(it.samples.join(", "))})</span>` : ""}</span>`).join("") : `<span class="tag neutral">인상 관련 댓글 표본 없음</span>`}</div>
+      </div>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">만남 목적</div><div class="v">${esc(a.purpose)}</div></div>
+        <div class="kv"><div class="k">활동 이력</div><div class="v">${esc(a.noshowLevel)}</div></div>
+        <div class="kv"><div class="k">평균 답장 시간</div><div class="v">${esc(a.avgReplySpeed)}</div></div>
+        <div class="kv"><div class="k">주로 쓰는 시간 · 말투</div><div class="v">${esc([a.peakDay && a.peakDay !== "미확인" ? a.peakDay + "요일" : "", a.peakTime || ""].filter(Boolean).join(" ") || "미확인")} · ${esc(a.toneLabel || "-")}</div></div>
+      </div>
+      <div class="bio" style="margin:8px 0 0;padding:10px;font-size:12.5px"><strong>첫 DM 팁</strong> · ${esc(a.dmTip || "가벼운 첫인사로 시작해 보세요")} <span class="sub">(단골 교류 ${a.activePeerCount || 0}곳)</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>자주 쓰는 단어 · 해시태그</span></div>
+      <div class="sub" style="margin-bottom:6px">피드 자주 쓰는 단어</div>
+      <div class="tags" style="margin-bottom:10px">${(a.topWords && a.topWords.length) ? a.topWords.map(x => `<span class="tag neutral">${esc(x.word)} <span class="sub">· ${x.count}</span></span>`).join("") : `<span class="tag neutral">반복 단어 부족</span>`}</div>
+      <div class="sub" style="margin-bottom:6px">자주 나오는 해시태그</div>
+      <div class="tags">${(a.hashtags && a.hashtags.length) ? a.hashtags.map(x => `<span class="tag ok">#${esc(x.tag)} <span class="sub">· ${x.count}</span></span>`).join("") : `<span class="tag neutral">해시태그 없음</span>`}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>BDSM 성향 · 핵심 스펙 · 선(지뢰)</span></div>
+      <div class="sub" style="margin-bottom:4px">BDSM 성향 분석 (글 근거 추정)</div>
+      <div class="bio" style="margin:0 0 10px;padding:10px;font-size:13px">${esc(a.bdsmSummary)}</div>
+      <div class="kv-grid" style="margin-bottom:10px">
+        <div class="kv"><div class="k">지역 · 연령 · 신체</div><div class="v">${esc([a.regions.join("/"), a.ages.join("/"), a.specs.join("/")].filter(Boolean).join(" · ") || "미표기")}</div></div>
+        <div class="kv"><div class="k">DM 열림 · 접근 난이도</div><div class="v">${esc(a.dmText)} · ${esc(a.entryLevel)}</div></div>
+      </div>
+      <div class="tags">${a.boundaries.length ? a.boundaries.map(w => `<span class="tag warn">${esc(w)}</span>`).join("") : `<span class="tag neutral">별도 거부 문구 없음</span>`}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>비슷한 성향 계정 추천</span><span class="sub">탭해서 분석</span></div>
+      ${a.similarAccounts.length ? `<div style="display:flex;flex-direction:column;gap:8px">${a.similarAccounts.map(s => `
+        <button type="button" class="kv" data-go="${esc(s.handle)}" style="border:0;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit">
+          <div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.name)}</strong><span class="sub">${esc(s.tag)}</span></div>
+          <div class="tags" style="margin-top:5px">${s.reasons.map(r => `<span class="tag ok" style="font-size:11px">${esc(r)}</span>`).join("")}</div>
+        </button>`).join("")}</div>` : `<div class="sub">유사 계정을 찾지 못했어요.</div>`}
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>친분도 · 2단계 관계도</span>
+        <div style="display:flex;gap:4px">
+          <button type="button" class="${state.graphDeg === 1 ? "btn" : "btn-soft"}" id="btn-g-d1" style="min-height:28px;padding:0 10px;font-size:12px">1단계</button>
+          <button type="button" class="${state.graphDeg === 2 ? "btn" : "btn-soft"}" id="btn-g-d2" style="min-height:28px;padding:0 10px;font-size:12px">2단계</button>
+        </div>
+      </div>
+      <div id="rel-graph-box"></div>
+      <div class="sub" style="margin:6px 0 8px">상위 ${a.topReplies.length}곳: 부부·커플 <strong>${a.peerCouple}</strong> · 솔남/초대 <strong>${a.peerSolo}</strong>${a.peerSameRegion ? ` · 같은 지역 <strong>${a.peerSameRegion}</strong>` : ""} · 아무 노드나 탭하면 이동</div>
+      <div class="chips">${a.topReplies.map(r => `<button type="button" class="chip" data-go="${esc(r.handle)}" data-surf="1">${esc(r.name)} <span class="sub">${esc(r.tag)} · ${r.count}</span></button>`).join("")}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>최근 공개 게시물</span><span class="sub">원본 ${a.originalsCount}개 · 탭하면 블스 이동</span></div>
+      ${a.originals.map(x => `
+        <div class="post-row">
+          <a class="post-link" href="${esc(x.url)}" target="_blank" rel="noopener">
+            <div class="post-top"><span>${esc(x.date)} ↗${x.hasMeet ? ` · <strong style="color:var(--ok)">모임/만남</strong>` : ""}${x.isAdult ? ` · <strong style="color:var(--danger)">19+</strong>` : ""}</span><span>♥${x.likes} 💬${x.replies}</span></div>
+            <div class="post-text">${esc(x.text || "(미디어 전용)")}</div>
+          </a>
+        </div>`).join("") || `<div class="sub">공개 원본 게시물 없음</div>`}
+    </div>
+  `;
+
+  $("#btn-toggle-sum").onclick = () => {
+    const open = $("#sum-box").classList.toggle("hidden");
+    $("#btn-toggle-sum").textContent = open ? "복사 텍스트" : "닫기";
+  };
+  const setDeg = d => {
+    state.graphDeg = d;
+    $("#btn-g-d1").className = d === 1 ? "btn" : "btn-soft";
+    $("#btn-g-d2").className = d === 2 ? "btn" : "btn-soft";
+    renderGraphPanel(p.handle, p.displayName, a.topReplies);
+  };
+  $("#btn-g-d1").onclick = () => setDeg(1);
+  $("#btn-g-d2").onclick = () => setDeg(2);
+  renderGraphPanel(p.handle, p.displayName, a.topReplies);
+
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => jumpAnalyze(b.getAttribute("data-go"), b.getAttribute("data-surf") === "1"));
+}
+
+async function runProfile(raw, fromSurf) {
+  showErr("");
+  $("#res-profile").classList.add("hidden");
+  $("#loading-profile").classList.remove("hidden");
+  try {
+    const d = await apiProfile(raw);
+    state.history = getHistory();
+    renderProfile(d);
+  } catch (e) { showErr(e.message || String(e)); }
+  finally { $("#loading-profile").classList.add("hidden"); }
+}
+
+function renderCompare(d) {
+  const m = d.me, t = d.target;
+  const s = Math.max(0, Math.min(100, Number(d.score) || 0));
+  const r = 68, circ = 2 * Math.PI * r;
+  const dash = (circ * s / 100).toFixed(1);
+  let g1 = "#f43f5e", g2 = "#fb923c", tier = "결 다름 · 참고";
+  if (s >= 80) { g1 = "#ec4899"; g2 = "#8b5cf6"; tier = "매우 잘 맞음"; }
+  else if (s >= 65) { g1 = "#10b981"; g2 = "#06b6d4"; tier = "꽤 잘 맞음"; }
+  else if (s >= 45) { g1 = "#f59e0b"; g2 = "#10b981"; tier = "무난한 편"; }
+
+  const bdRows = (d.breakdown || []).map(row => {
+    const pts = Number(row.pts) || 0;
+    const maxPts = Number(row.maxPts) || 0;
+    const cls = pts > 0 ? "pos" : (pts < 0 ? "neg" : "zero");
+    const ptText = maxPts > 0 ? ((pts > 0 ? "+" : "") + pts + " / " + maxPts + "점") : (pts + "점");
+    const pct = maxPts > 0 ? Math.max(0, Math.min(100, Math.round(pts * 100 / maxPts))) : (pts < 0 ? 100 : 0);
+    const barColor = pts > 0 ? `linear-gradient(90deg,${g1},${g2})` : (pts < 0 ? "#ef4444" : "transparent");
+    return `<div class="bd-row">
+      <div class="bd-top"><span>${esc(row.label)}</span><span class="bd-pts ${cls}">${esc(ptText)}</span></div>
+      <div class="bd-bar"><i style="width:${pct}%;background:${barColor}"></i></div>
+      <div class="bd-note">${esc(row.note || "")}</div>
+    </div>`;
+  }).join("");
+
+  const el = $("#res-compare");
+  el.classList.remove("hidden");
+  el.innerHTML = `
+    <div class="card" style="text-align:center">
+      <div class="sub">예상 궁합 점수 (소개글·피드·교류 댓글 기반 추정)</div>
+      <div class="cmp-ring-wrap">
+        <svg viewBox="0 0 176 176" width="176" height="176" style="transform:rotate(-90deg)">
+          <defs>
+            <linearGradient id="cmpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${g1}"/>
+              <stop offset="100%" stop-color="${g2}"/>
+            </linearGradient>
+          </defs>
+          <circle cx="88" cy="88" r="${r}" fill="none" stroke="rgba(120,120,128,0.16)" stroke-width="15"/>
+          <circle cx="88" cy="88" r="${r}" fill="none" stroke="url(#cmpGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}"/>
+        </svg>
+        <div class="cmp-ring-center">
+          <div class="cmp-ring-num" style="color:${g1}">${s}<span style="font-size:18px;font-weight:800">점</span></div>
+          <div class="cmp-ring-label">${esc(tier)}</div>
+        </div>
+      </div>
+      <div class="sub" style="font-size:11.5px">거리·만남 조합·성향·목적 합산 (0~99점)</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>항목별 세부 채점 내역</span></div>
+      <div class="bd-list">${bdRows}</div>
+      ${(d.mutualAccounts && d.mutualAccounts.length) ? `<div style="margin-top:12px"><div class="sub" style="margin-bottom:6px">공통 교류 지인 (${d.mutualAccounts.length}곳)</div><div class="chips">${d.mutualAccounts.map(x => `<button type="button" class="chip" data-go="${esc(x.handle)}">${esc(x.name)}</button>`).join("")}</div></div>` : (d.mutualHandles.length ? `<div style="margin-top:12px"><div class="sub" style="margin-bottom:6px">공통 교류 지인 (${d.mutualHandles.length}곳)</div><div class="chips">${d.mutualHandles.map(h => `<button type="button" class="chip" data-go="${esc(h)}">@${esc(h)}</button>`).join("")}</div></div>` : "")}
+    </div>`;
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => jumpAnalyze(b.dataset.go));
+}
+
+async function runCompare(me, target) {
+  showErr("");
+  $("#res-compare").classList.add("hidden");
+  $("#loading-compare").classList.remove("hidden");
+  try {
+    const d = await apiCompare(me, target);
+    if (state.myHandle) $("#cmp-me").value = "@" + state.myHandle;
+    renderCompare(d);
+  } catch (e) { showErr(e.message || String(e)); }
+  finally { $("#loading-compare").classList.add("hidden"); }
+}
+
+function renderPostSearch(d) {
+  const el = $("#res-clubs");
+  el.classList.remove("hidden");
+  el.innerHTML = `<div class="card">
+      <div class="card-title"><span>"${esc(d.query)}" 검색 결과</span><span class="sub">총 ${Number(d.hitsTotal).toLocaleString()}건${d.filteredSpam ? ` · 스팸 ${d.filteredSpam}건 제외` : ""}</span></div>
+      ${d.posts.map(p => `
+        <div class="post-row">
+          <div class="post-top">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0">
+              <button type="button" class="btn-soft" data-go="${esc(p.handle)}" style="min-height:28px;padding:0 8px;font-size:12px">${esc(p.name)} 분석</button>
+              <a href="https://bsky.app/profile/${encodeURIComponent(p.handle)}" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--accent);text-decoration:none">@${esc(p.handle)} ↗</a>
+            </div>
+            <span>${p.roleBadge ? `<strong style="color:${p.bioMatch ? "var(--ok)" : "var(--quiet)"}">${esc(p.roleBadge)}</strong> · ` : ""}${p.cautionLabel ? `<span style="color:var(--quiet)">참고(${esc(p.cautionLabel)})</span> · ` : ""}${p.trustLabel ? `<strong style="color:var(--accent)">★ ${esc(p.trustLabel)}</strong> · ` : ""}${p.isPlan ? `<strong style="color:var(--ok)">방문예정</strong> · ` : ""}${esc(p.date)}</span>
+          </div>
+          ${(p.followers || p.couplePeers) ? `<div class="sub" style="margin-bottom:4px;font-size:11.5px">${p.followers ? `팔로워 ${Number(p.followers).toLocaleString()}` : ""}${p.followers && p.couplePeers ? " · " : ""}${p.couplePeers ? `부부·커플 교류 ${p.couplePeers}곳` : ""}${(p.likes || p.replies) ? ` · 반응 ♥${p.likes || 0} 💬${p.replies || 0}` : ""}</div>` : ""}
+          <a class="post-link" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="post-text">${esc(p.text)} <span class="sub">↗</span></div></a>
+        </div>`).join("") || `<div class="sub">결과가 없어요.</div>`}
+    </div>`;
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => jumpAnalyze(b.dataset.go));
+}
+
+async function runPostSearch() {
+  showErr("");
+  $("#res-clubs").classList.add("hidden");
+  $("#loading-clubs").classList.remove("hidden");
+  try {
+    const reg = $("#srch-region").value, kw = $("#srch-q").value.trim() || "모임";
+    const d = await apiSearchPosts(reg, kw);
+    renderPostSearch(d);
+  } catch (e) { showErr(e.message || String(e)); }
+  finally { $("#loading-clubs").classList.add("hidden"); }
+}
+
+function renderClubDetail(d) {
+  const el = $("#res-clubs");
+  el.classList.remove("hidden");
+  el.innerHTML = `
+      <div class="card">
+        <div class="card-title"><span>관클 · ${esc(d.name)}</span><span class="sub">언급 ${Number(d.hitsTotal).toLocaleString()}건</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>인기 멤버 (반응률·언급 기준)</span></div>
+        <div class="chips">${d.popularMembers.map(m => `<button type="button" class="chip" data-go="${esc(m.handle)}">${esc(m.name)} <span class="sub">♥${m.likes} · ${m.mentions}회</span></button>`).join("") || `<span class="sub">데이터 없음</span>`}</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>최근 관련 후기 · 글</span></div>
+        ${d.posts.map(p => `<div class="post-row"><div class="post-top"><button type="button" class="btn-soft" data-go="${esc(p.handle)}" style="min-height:28px;padding:0 8px;font-size:12px">${esc(p.name)} 분석</button><span>${esc(p.date)} · ♥${p.likes}</span></div><a class="post-link" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="post-text">${esc(p.text)} <span class="sub">↗</span></div></a></div>`).join("") || `<div class="sub">결과가 없어요.</div>`}
+      </div>`;
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => jumpAnalyze(b.dataset.go));
+}
+
+async function runClubDetail(name) {
+  showErr("");
+  $("#res-clubs").classList.add("hidden");
+  $("#loading-clubs").classList.remove("hidden");
+  try {
+    const d = await apiClubDetail(name);
+    state.clubs = d.clubs || state.clubs;
+    renderClubChips();
+    renderClubDetail(d);
+  } catch (e) { showErr(e.message || String(e)); }
+  finally { $("#loading-clubs").classList.add("hidden"); }
+}
+
+/* ===================== 이벤트 · 자동완성 ===================== */
+$("#form-profile").onsubmit = e => { e.preventDefault(); if ($("#actor").value.trim()) runProfile($("#actor").value); };
+$("#form-compare").onsubmit = e => { e.preventDefault(); runCompare($("#cmp-me").value, $("#cmp-target").value); };
+$("#go-srch").onclick = runPostSearch;
+$("#quick-kw").querySelectorAll("[data-kw]").forEach(b => b.onclick = () => { $("#srch-q").value = b.dataset.kw; runPostSearch(); });
+$("#form-club").onsubmit = e => { e.preventDefault(); if ($("#club-name").value.trim()) runClubDetail($("#club-name").value.trim()); };
+$("#btn-rank-clubs").onclick = async () => {
+  showErr("");
+  $("#loading-clubs").classList.remove("hidden");
+  try {
+    const d = await apiClubs();
+    if (d && d.ok) renderClubChips(d.clubs);
+  } catch (e) { showErr(e.message || String(e)); }
+  finally { $("#loading-clubs").classList.add("hidden"); }
+};
+
+function bindAutocomplete(inpId, listId, autoSubmit) {
+  const inp = $(inpId), box = $(listId);
+  let timer = null, seq = 0;
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim();
+    clearTimeout(timer);
+    if (!q || q.indexOf("bsky.app/profile/") !== -1) { box.classList.add("hidden"); return; }
+    timer = setTimeout(async () => {
+      const my = ++seq;
+      const actors = await apiTypeahead(q);
+      if (my !== seq) return;
+      if (!actors.length) { box.classList.add("hidden"); return; }
+      box.innerHTML = actors.map(a =>
+        '<button type="button" class="ac-item" data-pick="' + esc(a.handle) + '">'
+        + '<span class="ac-name">' + esc(a.displayName) + '</span>'
+        + '<span class="ac-handle">@' + esc(a.handle) + '</span>'
+        + '</button>'
+      ).join("");
+      box.classList.remove("hidden");
+      box.querySelectorAll("[data-pick]").forEach(btn => {
+        btn.onclick = () => {
+          inp.value = "@" + btn.dataset.pick;
+          box.classList.add("hidden");
+          if (autoSubmit) runProfile(btn.dataset.pick);
+        };
+      });
+    }, 220);
+  });
+  document.addEventListener("click", e => {
+    if (!inp.contains(e.target) && !box.contains(e.target)) box.classList.add("hidden");
+  });
+}
+
+bindAutocomplete("#actor", "#ac-actor", true);
+bindAutocomplete("#cmp-me", "#ac-cmp-me", false);
+bindAutocomplete("#cmp-target", "#ac-cmp-target", false);
+
+if (state.myHandle) $("#cmp-me").value = "@" + state.myHandle;
+renderClubChips();
+document.querySelectorAll("[data-clear]").forEach(btn => {
+  const inp = document.getElementById(btn.getAttribute("data-clear"));
+  const ac = document.getElementById("ac-" + btn.getAttribute("data-clear"));
+  if (!inp) return;
+  const sync = () => btn.classList.toggle("hidden", !inp.value);
+  sync();
+  inp.addEventListener("input", sync);
+  inp.addEventListener("change", sync);
+  setInterval(sync, 400);
+  btn.onclick = () => {
+    inp.value = "";
+    sync();
+    if (ac) { ac.innerHTML = ""; ac.classList.add("hidden"); }
+    inp.focus();
+  };
+});
+</script>
+</body>
+</html>
